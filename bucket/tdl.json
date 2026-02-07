@@ -29,6 +29,7 @@
           "mode": "extract",
           "url": "https://github.com/iyear/tdl/releases/download/v$version/tdl_checksums.txt",
           "regex": "$sha256  tdl_Windows_64bit.zip"
+          "file": "tdl_checksums.txt" 
         }
       },
       "32bit": {
@@ -37,6 +38,7 @@
           "mode": "extract",
           "url": "https://github.com/iyear/tdl/releases/download/v$version/tdl_checksums.txt",
           "regex": "$sha256  tdl_Windows_32bit.zip"
+          "file": "tdl_checksums.txt" 
         }
       },
       "arm64": {
@@ -45,6 +47,7 @@
           "mode": "extract",
           "url": "https://github.com/iyear/tdl/releases/download/v$version/tdl_checksums.txt",
           "regex": "$sha256  tdl_Windows_arm64.zip"
+          "file": "tdl_checksums.txt" 
         }
       }
     }
