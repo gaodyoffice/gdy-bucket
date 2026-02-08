@@ -1,0 +1,19 @@
+name: Auto Update 
+on:
+  schedule:
+    - cron: '0 12 * * *'  # 每日 UTC 12 点自动检测
+  workflow_dispatch:     # 支持手动触发 
+ 
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4 
+      - name: Update manifests
+        run: |
+          scoop install checkver
+          checkver -u * --output-dir ./bucket  # 自动更新所有清单
+      - name: Push changes 
+        uses: stefanzweifel/git-auto-commit-action@v4
+        with:
+          commit_message: "chore: auto-update manifests"
