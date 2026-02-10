@@ -9,7 +9,17 @@
             "hash": "41c6432d240addaad983df5f872575ae9b74732430c2f083216afed7d862296c"
         }
     },
-    "bin": "MediaWarp.exe",
+    "bin": [
+        [
+            "MediaWarp.exe", // 实际可执行文件名
+            "MediaWarp",     // Scoop 调用的命令别名
+        ]
+    ],
+    "persist": [
+        "config",  // 配置文件目录（自动映射到 $dir\config）
+        "custom",  // 自定义资源目录（自动映射到 $dir\custom）
+        "logs"     // 日志目录（自动映射到 $dir\logs）
+    ],
     "checkver": {
         "github": "https://github.com/AkimioJR/MediaWarp"
     },
