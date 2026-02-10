@@ -15,9 +15,6 @@
             "saveany-bot",     // Scoop 调用的命令别名
         ]
     ],
-    "persist": [
-        "data"  // 配置文件目录（自动映射到 $dir\config）
-    ],
     "checkver": {
         "github": "https://github.com/krau/SaveAny-Bot"
     },
