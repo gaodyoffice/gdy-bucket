@@ -9,7 +9,14 @@
             "hash": "26a97586f2d21b4a5fa218bdda0920a5a90b8b774661ea1827de3b471e1382ee"
         }
     },
-    "bin": "saveany-bot.exe",
+    "bin": [
+        [
+            "saveany-bot.exe", // 实际可执行文件名
+            "saveany-bot",     // Scoop 调用的命令别名
+        ]
+    ],
+    "persist": [
+        "data",  // 配置文件目录（自动映射到 $dir\config）
     "checkver": {
         "github": "https://github.com/krau/SaveAny-Bot"
     },
