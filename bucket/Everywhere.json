@@ -1,0 +1,39 @@
+{
+    "version": "0.6.6",
+    "description": "为你的桌面设计的情境感知 AI 助手。准备好智能响应，无缝集成多个大型语言模型和 MCP 工具。",
+    "homepage": "https://github.com/DearVa/Everywhere",
+    "license": "AGPL-3.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/DearVa/Everywhere/releases/download/v0.6.6/Everywhere-Windows-x64-v0.6.6.zip",
+            "hash": "1f143bb62b999e07239bf87362bf60812bb8984340ea3964e5f9ee99f55f8808"
+        }
+    },
+    "bin": [
+        [
+            "Everywhere.exe", // 实际可执行文件名
+            // "Everywhere",     // Scoop 调用的命令别名
+        ]
+    ],
+    "persist": [
+        //"config",  // 配置文件目录（自动映射到 $dir\config）
+       // "custom",  // 自定义资源目录（自动映射到 $dir\custom）
+       // "logs"     // 日志目录（自动映射到 $dir\logs）
+    ],
+    "checkver": {
+        "github": "https://github.com/DearVa/Everywhere"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/DearVa/Everywhere/releases/download/v$version/Everywhere-Windows-x64-v$version.zip",
+                "hash": {
+                    "mode": "github",
+                    "repo": "DearVa/Everywhere",
+                    "asset": "Everywhere-Windows-x64-v$version.zip",
+                    "regex": "([a-f0-9]{64}) \\| Everywhere-Windows-x64"
+                }
+            }
+        }
+    }
+}
