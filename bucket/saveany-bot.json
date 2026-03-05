@@ -1,18 +1,18 @@
 {
-    "version": "0.54.0",
+    "version": "0.55.0",
     "description": "将任何 Telegram 文件保存到任何地方📂（Alist、磁盘、Webdav、S3、Rclone 等）。支持限制将内容和文件保存到电报以外的地方。",
     "homepage": "https://github.com/krau/SaveAny-Bot",
     "license": "AGPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/krau/SaveAny-Bot/releases/download/v0.54.0/saveany-bot-v0.54.0-windows-amd64.zip",
-            "hash": "26a97586f2d21b4a5fa218bdda0920a5a90b8b774661ea1827de3b471e1382ee"
+            "url": "https://github.com/krau/SaveAny-Bot/releases/download/v0.55.0/saveany-bot-v0.55.0-windows-amd64.zip",
+            "hash": "e013771268f45b3ae02124d108fbeeb13ec42aa2b1d72328c1b7f1e2dc3a26d6"
         }
     },
     "bin": [
         [
-            "saveany-bot.exe", // 实际可执行文件名
-            "saveany-bot",     // Scoop 调用的命令别名
+            "saveany-bot.exe",
+            "saveany-bot"
         ]
     ],
     "checkver": {
