@@ -28,8 +28,7 @@
         "logs"
     ],
     "checkver": {
-        "url": "https://github.com/DearVa/Everywhere/releases",
-        "regex": "releases/tag/v([\\d.]+)"
+        "github": "https://github.com/DearVa/Everywhere/releases",
     },
     "autoupdate": {
         "url": "https://github.com/DearVa/Everywhere/releases/download/v$version/Everywhere-Windows-x64-v$version.zip"
