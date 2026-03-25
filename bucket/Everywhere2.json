@@ -1,0 +1,38 @@
+{
+    "version": "0.6.6",
+    "description": "为你的桌面设计的情境感知 AI 助手。准备好智能响应，无缝集成多个大型语言模型和 MCP 工具。",
+    "homepage": "https://github.com/DearVa/Everywhere", 
+    "license": {
+        "identifier": "MIT",
+        "url": "https://github.com/DearVa/Everywhere/blob/main/LICENSE" 
+    },
+    "url": "https://github.com/DearVa/Everywhere/releases/download/v0.6.6/Everywhere-Windows-x64-v0.6.6.zip", 
+    "hash": "sha256:1f143bb62b999e07239bf87362bf60812bb8984340ea3964e5f9ee99f55f8808",
+    "pre_install": [
+        "if (Test-Path \"$dir\\Everywhere-Windows-x64-v$version\") {",
+        "    Move-Item \"$dir\\Everywhere-Windows-x64-v$version\\*\" \"$dir\" -Force",
+        "    Remove-Item \"$dir\\Everywhere-Windows-x64-v$version\" -Recurse -Force",
+        "}"
+    ],
+    "bin": "Everywhere.exe",
+    "shortcuts": [
+        [
+            "Everywhere.exe",
+            "Everywhere"
+        ]
+    ],
+    "persist": [
+        "config",
+        "plugins",
+        "logs"
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/DearVa/Everywhere/releases/download/v$version/Everywhere-Windows-x64-v$version.zip" 
+    },
+    "notes": [
+        "Everywhere is a context-aware AI assistant that runs on your desktop.",
+        "After installation, you can access it via the system tray or using the global hotkey (default: Ctrl+Shift+E).",
+        "Make sure to configure your API keys in the settings for full functionality."
+    ]
+}
