@@ -10,7 +10,7 @@
         ["Daily Stock Analysis.exe", "Daily Stock Analysis"]
     ],
     "persist": [
-        "resources/.env",
+        ".env",
         "data"
     ],
     "checkver": "github",
