@@ -1,13 +1,13 @@
 {
-    "version": "0.6.6",
+    "version": "0.6.7",
     "description": "为你的桌面设计的情境感知 AI 助手。准备好智能响应，无缝集成多个大型语言模型和 MCP 工具。",
-    "homepage": "https://github.com/DearVa/Everywhere", 
+    "homepage": "https://github.com/DearVa/Everywhere",
     "license": {
         "identifier": "MIT",
-        "url": "https://github.com/DearVa/Everywhere/blob/main/LICENSE" 
+        "url": "https://github.com/DearVa/Everywhere/blob/main/LICENSE"
     },
-    "url": "https://github.com/DearVa/Everywhere/releases/download/v0.6.6/Everywhere-Windows-x64-v0.6.6.zip", 
-    "hash": "sha256:1f143bb62b999e07239bf87362bf60812bb8984340ea3964e5f9ee99f55f8808",
+    "url": "https://github.com/DearVa/Everywhere/releases/download/v0.6.7/Everywhere-Windows-x64-v0.6.7.zip",
+    "hash": "1931ae7810c132b0689b2c9ea247e42b95c81ade0b645a0f2493322b9287435f",
     "pre_install": [
         "if (Test-Path \"$dir\\Everywhere-Windows-x64-v$version\") {",
         "    Move-Item \"$dir\\Everywhere-Windows-x64-v$version\\*\" \"$dir\" -Force",
@@ -28,7 +28,7 @@
     ],
     "checkver": "github",
     "autoupdate": {
-        "url": "https://github.com/DearVa/Everywhere/releases/download/v$version/Everywhere-Windows-x64-v$version.zip" 
+        "url": "https://github.com/DearVa/Everywhere/releases/download/v$version/Everywhere-Windows-x64-v$version.zip"
     },
     "notes": [
         "Everywhere is a context-aware AI assistant that runs on your desktop.",
