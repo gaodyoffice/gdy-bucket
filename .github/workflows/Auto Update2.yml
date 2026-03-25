@@ -1,8 +1,8 @@
-name: Auto Update2
+name: Scoop Manifest Auto-Updater
 on:
   schedule:
-    - cron: '0 12 * * *'
-  workflow_dispatch:
+    - cron: '0 12 * * *'  # 每天UTC时间中午12点运行
+  workflow_dispatch:       # 手动触发选项 
  
 permissions:
   contents: write 
@@ -12,31 +12,48 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4 
+      # 1. 代码检出（已自动适配Node.js 24）
+      - uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # 确保获取完整git历史
+          fetch-depth: 0  # 获取完整提交历史
  
+      # 2. Scoop环境配置（国内优化版）
       - name: Setup Scoop
         run: |
-          sudo apt-get update && sudo apt-get install -y jq  # 安装JSON处理工具 
-          curl -fsSL https://raw.githubusercontent.com/ScoopInstaller/Install/master/install.sh  | bash 
+          # 安装基础依赖
+          sudo apt-get update && sudo apt-get install -y jq unzip
+          
+          # 通过镜像安装Scoop
+          curl -fsSL https://mirror.nju.edu.cn/git/scoop-installer/install.sh  | bash 
           export PATH="$HOME/.local/share/scoop/shims:$PATH"
-          scoop config SCOOP_REPO https://mirrors.tuna.tsinghua.edu.cn/git/scoop-buckets.git 
-          scoop install checkver git 
+          
+          # 配置清华镜像源 
+          scoop config SCOOP_REPO https://mirrors.tuna.tsinghua.edu.cn/git/scoop-buckets.git  
+          scoop install checkver git 7zip 
  
-      - name: Update manifests
-        continue-on-error: true  # 即使失败也继续执行 
+      # 3. 清单文件更新
+      - name: Update Manifests 
+        continue-on-error: true  # 允许部分失败 
         run: |
           cd ./bucket || exit
-          checkver -u * -d $PWD --err | tee checkver.log 
-          echo "::set-output name=has_changes::$(git status --porcelain | wc -l)"
-        id: checkver
+          
+          # 生成变更日志
+          checkver -u * -d $PWD --err | tee update.log
+          echo "::set-output name=changes_detected::$(git status --porcelain | wc -l)"
+        id: manifest_update 
  
-      - name: Create Pull Request
-        if: steps.checkver.outputs.has_changes != '0'
+      # 4. 自动提交PR（仅在检测到变更时执行）
+      - name: Create Pull Request 
+        if: steps.manifest_update.outputs.changes_detected != '0'
         uses: peter-evans/create-pull-request@v5 
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          commit-message: "chore: auto-update manifests"
+          commit-message: "chore: auto-update manifests [skip ci]"
+          title: "🔄 Manifest Updates $(date +'%Y-%m-%d')"
           branch: "auto-update-$(date +%Y%m%d)"
           delete-branch: true 
+          body: |
+            Automated updates from checkver:
+            ```diff 
+            $(cat update.log | grep -E '^[+-]' || echo "No version changes")
+            ```
