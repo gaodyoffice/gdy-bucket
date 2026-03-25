@@ -1,4 +1,4 @@
-name: Scoop Manifest Auto-Updater
+name: Scoop Manifest Auto-Updater2
 on:
   schedule:
     - cron: '0 12 * * *'  # 每天UTC时间中午12点运行
