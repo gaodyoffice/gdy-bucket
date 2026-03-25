@@ -9,7 +9,10 @@
     "shortcuts": [
         ["Daily Stock Analysis.exe", "Daily Stock Analysis"]
     ],
-    "persist": "resources/.env",
+    "persist": [
+        "resources/.env",
+        "data"
+    ],
     "checkver": "github",
     "autoupdate": {
         "url": "https://github.com/ZhuLinsen/daily_stock_analysis/releases/download/v$version/daily-stock-analysis-windows-noinstall-v$version.zip"
