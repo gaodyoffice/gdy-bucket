@@ -13,7 +13,6 @@
         ]
     ],
     "persist": [
-        ".env",
         "data"
     ],
     "checkver": "github",
