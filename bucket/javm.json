@@ -1,20 +1,25 @@
 {
-    "version": "0.3.3",
+    "version": "0.3.4",
     "description": "A desktop video management tool based on Tauri + Vue 3 + Rust",
     "homepage": "https://github.com/ddmoyu/javm",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ddmoyu/javm/releases/download/v0.3.3/javm_0.3.3_x64-setup.exe#/dl.7z",
-            "hash": "5e057fb5d170809427b64f715e629c9090500c675a5a4fdd89a0e1c71698a19f"
+            "url": "https://github.com/ddmoyu/javm/releases/download/v0.3.4/javm_0.3.4_x64-setup.exe#/dl.7z",
+            "hash": "2d6f5484b4e2729887fff45ac117dfba84348715092e83e1c2b20fb795a90364"
         },
         "arm64": {
-            "url": "https://github.com/ddmoyu/javm/releases/download/v0.3.3/javm_0.3.3_arm64-setup.exe#/dl.7z",
-            "hash": "951335a29d36ca10f25d781e681c2770a849a6ec631fede60efa77e0343fe3ab"
+            "url": "https://github.com/ddmoyu/javm/releases/download/v0.3.4/javm_0.3.4_arm64-setup.exe#/dl.7z",
+            "hash": "fafedad241ffa0bff5b6dd40f09135e08fb8fb7774877516ab0a90009c6e5aec"
         }
     },
     "bin": "javm.exe",
-    "shortcuts": [["javm.exe", "JAVM"]],
+    "shortcuts": [
+        [
+            "javm.exe",
+            "JAVM"
+        ]
+    ],
     "checkver": "github",
     "autoupdate": {
         "architecture": {
