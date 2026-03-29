@@ -1,16 +1,16 @@
 {
-    "version": "0.3.4",
+    "version": "0.3.6",
     "description": "A desktop video management tool based on Tauri + Vue 3 + Rust",
     "homepage": "https://github.com/ddmoyu/javm",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ddmoyu/javm/releases/download/v0.3.4/javm_0.3.4_x64-setup.exe#/dl.7z",
-            "hash": "2d6f5484b4e2729887fff45ac117dfba84348715092e83e1c2b20fb795a90364"
+            "url": "https://github.com/ddmoyu/javm/releases/download/v0.3.6/javm_0.3.6_x64-setup.exe#/dl.7z",
+            "hash": "96291610330a886fd18857c25b20574f745aa19e81740dd74cbf5b3522d14e6c"
         },
         "arm64": {
-            "url": "https://github.com/ddmoyu/javm/releases/download/v0.3.4/javm_0.3.4_arm64-setup.exe#/dl.7z",
-            "hash": "fafedad241ffa0bff5b6dd40f09135e08fb8fb7774877516ab0a90009c6e5aec"
+            "url": "https://github.com/ddmoyu/javm/releases/download/v0.3.6/javm_0.3.6_arm64-setup.exe#/dl.7z",
+            "hash": "5f3098674be737fde0a0baab24d5798602961c93cd4107039526e79363d561f2"
         }
     },
     "bin": "javm.exe",
