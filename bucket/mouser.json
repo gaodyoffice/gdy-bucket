@@ -1,10 +1,10 @@
 {
-    "version": "3.5.0",
+    "version": "3.5.1",
     "description": "A lightweight, open-source, fully local alternative to Logitech Options+ for remapping Logitech HID++ mice",
     "homepage": "https://github.com/TomBadash/Mouser",
     "license": "MIT",
-    "url": "https://github.com/TomBadash/Mouser/releases/download/v3.5.0/Mouser-Windows.zip",
-    "hash": "bd9b741d1417de08d2525e40a327f10a0fb543835cebc5ddbe7e5ac9d2f0e133",
+    "url": "https://github.com/TomBadash/Mouser/releases/download/v3.5.1/Mouser-Windows.zip",
+    "hash": "351fd7b4a5635a69a5118eb65b8d42a56b36d4dd29f7f0d9504b05fceb6ed46a",
     "extract_dir": "Mouser",
     "bin": "Mouser.exe",
     "shortcuts": [
