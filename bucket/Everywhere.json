@@ -1,13 +1,13 @@
 {
-    "version": "0.6.7",
+    "version": "0.7.0",
     "description": "为你的桌面设计的情境感知 AI 助手。准备好智能响应，无缝集成多个大型语言模型和 MCP 工具。",
     "homepage": "https://github.com/DearVa/Everywhere",
     "license": {
         "identifier": "MIT",
         "url": "https://github.com/DearVa/Everywhere/blob/main/LICENSE"
     },
-    "url": "https://github.com/DearVa/Everywhere/releases/download/v0.6.7/Everywhere-Windows-x64-v0.6.7.zip",
-    "hash": "1931ae7810c132b0689b2c9ea247e42b95c81ade0b645a0f2493322b9287435f",
+    "url": "https://github.com/DearVa/Everywhere/releases/download/v0.7.0/Everywhere-Windows-x64-v0.7.0.zip",
+    "hash": "f9793284f5747fe2c0428f76301effee936d03b41fa8eef02422719d2d7e7ecb",
     "pre_install": [
         "if (Test-Path \"$dir\\Everywhere-Windows-x64-v$version\") {",
         "    Move-Item \"$dir\\Everywhere-Windows-x64-v$version\\*\" \"$dir\"",
