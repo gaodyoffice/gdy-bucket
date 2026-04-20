@@ -15,18 +15,16 @@
             "saveany-bot"
         ]
     ],
-    "checkver": {
-        "github": "https://github.com/krau/SaveAny-Bot"
-    },
+    "persist": [
+        "data",
+        "config.toml"
+    ],
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
                 "url": "https://github.com/krau/SaveAny-Bot/releases/download/v$version/saveany-bot-v$version-windows-amd64.zip",
-                "hash": {
-                    "mode": "download",
-                    "regex": "MD5:\\s+([a-f0-9]{32})",
-                    "url": "https://github.com/iyear/tdl/releases/latest"
-                }
+                "hash": "sha256:$hash"
             }
         }
     }
