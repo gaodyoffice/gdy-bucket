@@ -1,6 +1,6 @@
 {
     "version": "0.56.0",
-    "description": "将任何 Telegram 文件保存到任何地方📂（Alist、磁盘、Webdav、S3、Rclone 等）。支持限制将内容和文件保存到电报以外的地方。",
+    "description": "将任何 Telegram 文件保存到任何地方（Alist、磁盘、Webdav、S3、Rclone 等）",
     "homepage": "https://github.com/krau/SaveAny-Bot",
     "license": "AGPL-3.0",
     "architecture": {
@@ -10,14 +10,13 @@
         }
     },
     "bin": [
-        [
-            "saveany-bot.exe",
-            "saveany-bot"
-        ]
+        ["saveany-bot.exe", "saveany-bot"]
     ],
-    "persist": [
-        "data",
-        "config.toml"
+    "pre_install": [
+        "if ((Test-Path \"$dir\\config.toml\") -and !(Test-Path \"$persist_dir\\config.toml\")) { Copy-Item \"$dir\\config.toml\" \"$persist_dir\\\" -Force }"
+    ],
+    "post_install": [
+        "if (Test-Path \"$persist_dir\\config.toml\") { Copy-Item \"$persist_dir\\config.toml\" \"$dir\\\" -Force }"
     ],
     "checkver": "github",
     "autoupdate": {
