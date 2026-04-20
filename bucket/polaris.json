@@ -1,0 +1,15 @@
+{
+    "version": "0.24.1",
+    "description": "电视剧和电影的追踪下载软件，支持美剧、动漫、日剧，支持多种存储方式（webdav、alist、本地存储）",
+    "homepage": "https://github.com/simon-ding/polaris",
+    "license": "GPL-3.0",
+    "url": "https://github.com/simon-ding/polaris/releases/download/v0.24.1/polaris_windows_x86_64.zip",
+    "hash": "d819961b52d5e7c265be4dcf1aea3529b540805c2cbf8947ae45abf6fc62d58e",
+    "bin": "polaris.exe",
+    "shortcuts": [["polaris.exe", "Polaris"]],
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/simon-ding/polaris/releases/download/v$version/polaris_windows_x86_64.zip",
+        "hash": "sha256:$hash"
+    }
+}
