@@ -1,10 +1,10 @@
 {
-    "version": "3.21.1",
+    "version": "3.22.0",
     "description": "LLM驱动的A/H/美股智能分析器：多数据源行情 + 实时新闻 + LLM决策仪表盘 + 多渠道推送",
     "homepage": "https://github.com/ZhuLinsen/daily_stock_analysis",
     "license": "MIT",
-    "url": "https://github.com/ZhuLinsen/daily_stock_analysis/releases/download/v3.21.1/daily-stock-analysis-windows-noinstall-v3.21.1.zip",
-    "hash": "6702d058c6bd937e267f9cee64554e3fd453670e0756896ddde6e59380befd5d",
+    "url": "https://github.com/ZhuLinsen/daily_stock_analysis/releases/download/v3.22.0/daily-stock-analysis-windows-noinstall-v3.22.0.zip",
+    "hash": "58523da117a1cbe8f3f73f73f2d425b18bbd50d22dd43933b1681355154afcb4",
     "extract_dir": "win-unpacked",
     "shortcuts": [
         [
