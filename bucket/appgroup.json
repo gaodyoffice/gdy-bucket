@@ -5,7 +5,7 @@
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://gh-proxy.com/github.com/iandiv/AppGroup/releases/download/v1.5.0/AppGroup_v1.5.0.win-x64.zip",
+            "url": "https://github.com/iandiv/AppGroup/releases/download/v1.5.0/AppGroup_v1.5.0.win-x64.zip",
             "hash": "e1536e8329fe150272160542a2eb649e255bbd3cd996af79a598da9ff200c9f9",
             "extract_dir": "AppGroup_v1.5.0.win-x64"
         }
@@ -16,7 +16,7 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://gh-proxy.com/github.com/iandiv/AppGroup/releases/download/v$version/AppGroup_v$version.win-x64.zip",
+                "url": "https://github.com/iandiv/AppGroup/releases/download/v$version/AppGroup_v$version.win-x64.zip",
                 "extract_dir": "AppGroup_v$version.win-x64"
             }
         }
