@@ -22,8 +22,7 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/WangGithubUser/FastGitHub/releases/download/v$version/fastgithub_win-x64.zip",
-                "hash": "sha256:$hash"
+                "url": "https://github.com/WangGithubUser/FastGitHub/releases/download/v$version/fastgithub_win-x64.zip"
             }
         }
     }

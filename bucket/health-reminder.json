@@ -20,9 +20,8 @@
     },
     "autoupdate": {
         "architecture": {
-            "64bit": {
-                "url": "https://github.com/kaima2022/Health-reminder/releases/download/v$version/health-reminder_$version_x64-setup.exe#/dl.7z",
-                "hash": "sha256:$hash"
+        "64bit": {
+                "url": "https://github.com/kaima2022/Health-reminder/releases/download/v$version/health-reminder_$version_x64-setup.exe#/dl.7z"
             }
         }
     }
