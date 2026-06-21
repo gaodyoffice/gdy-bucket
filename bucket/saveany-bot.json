@@ -21,8 +21,7 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/krau/SaveAny-Bot/releases/download/v$version/saveany-bot-v$version-windows-amd64.zip",
-                "hash": "sha256:$hash"
+                "url": "https://github.com/krau/SaveAny-Bot/releases/download/v$version/saveany-bot-v$version-windows-amd64.zip"
             }
         }
     }

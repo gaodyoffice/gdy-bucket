@@ -9,7 +9,6 @@
     "shortcuts": [["polaris.exe", "Polaris"]],
     "checkver": "github",
     "autoupdate": {
-        "url": "https://github.com/simon-ding/polaris/releases/download/v$version/polaris_windows_x86_64.zip",
-        "hash": "sha256:$hash"
+        "url": "https://github.com/simon-ding/polaris/releases/download/v$version/polaris_windows_x86_64.zip"
     }
 }

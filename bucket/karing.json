@@ -14,7 +14,6 @@
     ],
     "checkver": "github",
     "autoupdate": {
-        "url": "https://github.com/KaringX/karing/releases/download/v$version/karing_$version_windows_x64.zip",
-        "hash": "sha256:$hash"
+        "url": "https://github.com/KaringX/karing/releases/download/v$version/karing_$version_windows_x64.zip"
     }
 }
