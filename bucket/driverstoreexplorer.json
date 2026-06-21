@@ -9,6 +9,7 @@
     "shortcuts": [["Rapr.exe", "DriverStore Explorer"]],
     "checkver": "github",
     "autoupdate": {
-        "url": "https://github.com/lostindark/DriverStoreExplorer/releases/download/v$version/DriverStoreExplorer.v$version.zip"
+        "url": "https://github.com/lostindark/DriverStoreExplorer/releases/download/v$version/DriverStoreExplorer.v$version.zip",
+        "hash": "sha256:$hash"
     }
 }

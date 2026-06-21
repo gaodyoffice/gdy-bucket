@@ -15,6 +15,7 @@
     ],
     "checkver": "github",
     "autoupdate": {
-        "url": "https://github.com/TomBadash/Mouser/releases/download/v$version/Mouser-Windows.zip"
+        "url": "https://github.com/TomBadash/Mouser/releases/download/v$version/Mouser-Windows.zip",
+        "hash": "sha256:$hash"
     }
 }

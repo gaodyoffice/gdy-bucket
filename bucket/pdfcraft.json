@@ -9,6 +9,7 @@
     "shortcuts": [["pdfcraft.exe", "PDFCraft"]],
     "checkver": "github",
     "autoupdate": {
-        "url": "https://github.com/PDFCraftTool/pdfcraft/releases/download/v$version/PDFCraft_0.1.0_x64-setup.exe#/dl.7z"
+        "url": "https://github.com/PDFCraftTool/pdfcraft/releases/download/v$version/PDFCraft_0.1.0_x64-setup.exe#/dl.7z",
+        "hash": "sha256:$hash"
     }
 }

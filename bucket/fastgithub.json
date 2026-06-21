@@ -20,6 +20,11 @@
     ],
     "checkver": "github",
     "autoupdate": {
-        "url": "https://github.com/WangGithubUser/FastGitHub/releases/download/v$version/fastgithub_win-x64.zip"
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/WangGithubUser/FastGitHub/releases/download/v$version/fastgithub_win-x64.zip",
+                "hash": "sha256:$hash"
+            }
+        }
     }
 }

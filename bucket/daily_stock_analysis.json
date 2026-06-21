@@ -15,6 +15,7 @@
     "persist": "data",
     "checkver": "github",
     "autoupdate": {
-        "url": "https://github.com/ZhuLinsen/daily_stock_analysis/releases/download/v$version/daily-stock-analysis-windows-noinstall-v$version.zip"
+        "url": "https://github.com/ZhuLinsen/daily_stock_analysis/releases/download/v$version/daily-stock-analysis-windows-noinstall-v$version.zip",
+        "hash": "sha256:$hash"
     }
 }

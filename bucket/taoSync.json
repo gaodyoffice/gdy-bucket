@@ -11,7 +11,7 @@
     },
     "bin": "taoSync.exe",
     "persist": [
-        "data" // 配置文件目录（自动映射到 $dir\config）
+        "data"
     ],
     "checkver": {
         "github": "https://github.com/dr34m-cn/taosync"
