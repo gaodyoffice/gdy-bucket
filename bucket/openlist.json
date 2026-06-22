@@ -28,9 +28,7 @@
         "data",
         "log"
     ],
-    "checkver": {
-        "github": "https://github.com/OpenListTeam/OpenList"
-    },
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {

@@ -20,9 +20,7 @@
         "custom",
         "logs"
     ],
-    "checkver": {
-        "github": "https://github.com/AkimioJR/MediaWarp"
-    },
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {

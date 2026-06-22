@@ -15,9 +15,7 @@
             "Health Reminder"
         ]
     ],
-    "checkver": {
-        "github": "https://github.com/kaima2022/Health-reminder"
-    },
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
         "64bit": {

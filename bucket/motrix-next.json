@@ -16,9 +16,7 @@
             "Motrix Next"
         ]
     ],
-    "checkver": {
-        "github": "https://github.com/AnInsomniacy/motrix-next"
-    },
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {

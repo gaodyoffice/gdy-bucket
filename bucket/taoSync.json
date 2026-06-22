@@ -13,9 +13,7 @@
     "persist": [
         "data"
     ],
-    "checkver": {
-        "github": "https://github.com/dr34m-cn/taosync"
-    },
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {

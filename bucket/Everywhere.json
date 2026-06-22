@@ -27,9 +27,7 @@
         "plugins",
         "logs"
     ],
-    "checkver": {
-        "github": "https://github.com/DearVa/Everywhere"
-    },
+    "checkver": "github",
     "autoupdate": {
         "url": "https://github.com/DearVa/Everywhere/releases/download/v$version/Everywhere-Windows-x64-v$version.zip",
         "hash": {
