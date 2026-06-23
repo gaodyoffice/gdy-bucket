@@ -1,0 +1,26 @@
+{
+    "version": "1.1.0",
+    "description": "轻量优雅的现代本地桌面便笺工具",
+    "homepage": "https://github.com/Achilng/floral-notepaper",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Achilng/floral-notepaper/releases/download/v1.1.0/floral-notepaper_1.1.0.exe#/floral-notepaper.exe",
+            "hash": "88EFADDA2F0B048EE47B2528072255A38379EC0AEB768BBC6F71128ADF7D7E3F"
+        }
+    },
+    "shortcuts": [
+        [
+            "floral-notepaper.exe",
+            "Floral Notepaper"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Achilng/floral-notepaper/releases/download/v$version/floral-notepaper_$version.exe#/floral-notepaper.exe"
+            }
+        }
+    }
+}
