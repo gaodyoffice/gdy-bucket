@@ -1,0 +1,26 @@
+{
+    "version": "26.06.12",
+    "description": "Windows optimization, customization and enhancement utility",
+    "homepage": "https://github.com/memstechtips/Winhance",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/memstechtips/Winhance/releases/download/v26.06.12/Winhance.Installer.exe#/Winhance.exe",
+            "hash": "0426D513B8840BC9E31589253A2C9D5EE56B146B2B5B0B4513BCBFBF4D40D46E"
+        }
+    },
+    "shortcuts": [
+        [
+            "Winhance.exe",
+            "Winhance"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/memstechtips/Winhance/releases/download/v$version/Winhance.Installer.exe#/Winhance.exe"
+            }
+        }
+    }
+}
