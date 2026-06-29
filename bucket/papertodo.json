@@ -9,7 +9,6 @@
             "hash": "f53944b691e7d8b47df09d370fe564653b7b57951f64fd97b5c3e9d73184167e"
         }
     },
-    "pre_install": "New-Item -ItemType File -Path \"$dir\\data.json\", \"$dir\\data.backup.json\" -Force | Out-Null",
     "shortcuts": [
         [
             "PaperTodo.exe",
