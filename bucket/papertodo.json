@@ -15,10 +15,6 @@
             "PaperTodo"
         ]
     ],
-    "persist": [
-        "data.json",
-        "data.backup.json"
-    ],
     "checkver": "github",
     "autoupdate": {
         "architecture": {
