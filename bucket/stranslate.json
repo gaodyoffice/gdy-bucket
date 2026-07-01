@@ -1,12 +1,12 @@
 {
-    "version": "2.0.8",
+    "version": "2.0.9",
     "description": "即用即走的翻译、OCR工具",
     "homepage": "https://github.com/STranslate/STranslate",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/STranslate/STranslate/releases/download/v2.0.8/STranslate-win-Portable.zip",
-            "hash": "9ee4e6156f4524bd89364e335e286111038e0d55aaec3f5129dfc1e0675defa3"
+            "url": "https://github.com/STranslate/STranslate/releases/download/v2.0.9/STranslate-win-Portable.zip",
+            "hash": "77535bbcecb029a669acdd855dbf12d9608575aab4d76fb66ad895c9b3ce66f8"
         }
     },
     "shortcuts": [
