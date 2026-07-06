@@ -9,7 +9,16 @@
             "hash": "6e8bcb31042a42f2a644a08ee12f965b1862a2ca7c6f37dabd2cacd6eb9a66a0"
         }
     },
-    "pre_install": "$d=\"$(Split-Path -Path $dir -Parent)\\current\"; foreach($f in @('data.json','data.backup.json')){ if(Test-Path \"$d\\$f\"){ Copy-Item \"$d\\$f\" \"$dir\\$f\" } }",
+    "pre_install": [
+        "foreach ($f in @('data.json','data.backup.json')) {",
+        "    if (Test-Path \"$persist_dir\\$f\") { Copy-Item \"$persist_dir\\$f\" \"$dir\\$f\" -Force }",
+        "}"
+    ],
+    "pre_uninstall": [
+        "foreach ($f in @('data.json','data.backup.json')) {",
+        "    if (Test-Path \"$dir\\$f\") { Copy-Item \"$dir\\$f\" \"$persist_dir\\$f\" -Force }",
+        "}"
+    ],
     "shortcuts": [
         [
             "PaperTodo.exe",
