@@ -15,7 +15,15 @@
             "saveany-bot"
         ]
     ],
-    "persist": "config.toml",
+    "pre_install": [
+        "if (Test-Path \"$persist_dir\\config.toml\") { Copy-Item \"$persist_dir\\config.toml\" \"$dir\\config.toml\" -Force }"
+    ],
+    "pre_uninstall": [
+        "if (Test-Path \"$dir\\config.toml\") {",
+        "    if (-not (Test-Path \"$persist_dir\")) { New-Item -ItemType Directory \"$persist_dir\" -Force | Out-Null }",
+        "    Copy-Item \"$dir\\config.toml\" \"$persist_dir\\config.toml\" -Force",
+        "}"
+    ],
     "checkver": "github",
     "autoupdate": {
         "architecture": {
