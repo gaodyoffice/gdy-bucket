@@ -15,8 +15,7 @@
             "saveany-bot"
         ]
     ],
-    "pre_install": "if ((Test-Path \"$dir\\config.toml\") -and !(Test-Path \"$persist_dir\\config.toml\")) { Copy-Item \"$dir\\config.toml\" \"$persist_dir\\\" -Force }",
-    "post_install": "if (Test-Path \"$persist_dir\\config.toml\") { Copy-Item \"$persist_dir\\config.toml\" \"$dir\\\" -Force }",
+    "persist": "config.toml",
     "checkver": "github",
     "autoupdate": {
         "architecture": {
