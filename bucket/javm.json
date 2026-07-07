@@ -1,16 +1,12 @@
 {
-    "version": "0.4.2",
-    "description": "A desktop video management tool based on Tauri + Vue 3 + Rust",
+    "version": "0.5.3",
+    "description": "Jav 视频管理工具，包含：刮削，下载，播放。",
     "homepage": "https://github.com/ddmoyu/javm",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ddmoyu/javm/releases/download/v0.4.2/javm_0.4.2_x64-setup.exe#/dl.7z",
-            "hash": "43ce41641c8584b23658d79faf861be221d467b544a2565ad12e40e53a461740"
-        },
-        "arm64": {
-            "url": "https://github.com/ddmoyu/javm/releases/download/v0.4.2/javm_0.4.2_arm64-setup.exe#/dl.7z",
-            "hash": "c92573f805ed130ad88b0fad0c62ecfc531d2c479b87c2f96ff5d41a55b5f09a"
+            "url": "https://github.com/ddmoyu/javm/releases/download/v0.5.3/javm_0.5.3_x64-setup.exe#/dl.7z",
+            "hash": "b4de921fb71e02e93740323c3464118963622bd3b2e654b4e13970a597196ba6"
         }
     },
     "bin": "javm.exe",
@@ -25,9 +21,6 @@
         "architecture": {
             "64bit": {
                 "url": "https://github.com/ddmoyu/javm/releases/download/v$version/javm_$version_x64-setup.exe#/dl.7z"
-            },
-            "arm64": {
-                "url": "https://github.com/ddmoyu/javm/releases/download/v$version/javm_$version_arm64-setup.exe#/dl.7z"
             }
         }
     }
