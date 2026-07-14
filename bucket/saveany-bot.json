@@ -1,12 +1,12 @@
 {
-    "version": "0.58.1",
+    "version": "0.58.2",
     "description": "将任何 Telegram 文件保存到任何地方（Alist、磁盘、Webdav、S3、Rclone 等）",
     "homepage": "https://github.com/krau/SaveAny-Bot",
     "license": "AGPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/krau/SaveAny-Bot/releases/download/v0.58.1/saveany-bot-v0.58.1-windows-amd64.zip",
-            "hash": "5265b4856b739753680de188a555281ba4417fd00add0ed2993dea38b36c3927"
+            "url": "https://github.com/krau/SaveAny-Bot/releases/download/v0.58.2/saveany-bot-v0.58.2-windows-amd64.zip",
+            "hash": "a5a1ee9d578acbd3456855e45a04edc15893158a374b9ea3e20f146e03e17cb4"
         }
     },
     "bin": [
@@ -15,9 +15,7 @@
             "saveany-bot"
         ]
     ],
-    "pre_install": [
-        "if (Test-Path \"$persist_dir\\config.toml\") { Copy-Item \"$persist_dir\\config.toml\" \"$dir\\config.toml\" -Force }"
-    ],
+    "pre_install": "if (Test-Path \"$persist_dir\\config.toml\") { Copy-Item \"$persist_dir\\config.toml\" \"$dir\\config.toml\" -Force }",
     "pre_uninstall": [
         "if (Test-Path \"$dir\\config.toml\") {",
         "    if (-not (Test-Path \"$persist_dir\")) { New-Item -ItemType Directory \"$persist_dir\" -Force | Out-Null }",
