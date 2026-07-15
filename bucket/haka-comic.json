@@ -1,0 +1,28 @@
+{
+    "version": "1.2.6",
+    "description": "哔咔漫画(PicACG/Bika/Pica)第三方跨平台客户端，清爽无广告",
+    "homepage": "https://github.com/raoxwup/haka_comic",
+    "license": "GPL-3.0",
+    "innosetup": true,
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/raoxwup/haka_comic/releases/download/1.2.6/HaKa.Comic-Setup-v1.2.6.exe",
+            "hash": "23a270e4f257c70ae80c84bce3d4eb66cbb7a39f87230683c0cccf609fd54e0a"
+        }
+    },
+    "bin": "HaKaComic.exe",
+    "shortcuts": [
+        [
+            "HaKaComic.exe",
+            "HaKa Comic"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/raoxwup/haka_comic/releases/download/$version/HaKa.Comic-Setup-v$version.exe"
+            }
+        }
+    }
+}
