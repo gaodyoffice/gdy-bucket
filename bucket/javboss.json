@@ -1,13 +1,13 @@
 {
-    "version": "1.9.0",
+    "version": "1.9.1",
     "description": "Local JAV/video movie manager | 开箱即用的本地 JAV/视频 刮削、管理、播放工具",
     "homepage": "https://github.com/Solr159/JavBoss",
     "license": "GPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Solr159/JavBoss/releases/download/v1.9.0/javboss-v1.9.0-windows-x86_64.zip",
-            "hash": "d1863d1a2db91ccacb38a27a7b22a7a5ef3cca79675cc6e92e89db6c5c9e651f",
-            "extract_dir": "javboss-v1.9.0-windows-x86_64"
+            "url": "https://github.com/Solr159/JavBoss/releases/download/v1.9.1/javboss-v1.9.1-windows-x86_64.zip",
+            "hash": "dc7451b071ced382073f3460cf5247f8db51e05fc0bb63d7af7f232eb3f33fee",
+            "extract_dir": "javboss-v1.9.1-windows-x86_64"
         }
     },
     "bin": "javboss.exe",
