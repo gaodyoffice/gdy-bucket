@@ -1,12 +1,12 @@
 {
-    "version": "0.3.9",
+    "version": "0.3.10",
     "description": "AstrBot Launcher是一款用于图形化管理AstrBot的桌面应用程序，提供版本下载、实例管理、数据备份以及Python运行环境自动化配置等完整功能支持。",
     "homepage": "https://github.com/AstrBotDevs/astrbot-launcher",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/AstrBotDevs/astrbot-launcher/releases/download/v0.3.9/AstrBot.Launcher_0.3.9_x64-setup.exe#/dl.7z",
-            "hash": "23baa3f4fa7165fa9d567deec064850afb27637b083478d5fd49cef2369dcfe9"
+            "url": "https://github.com/AstrBotDevs/astrbot-launcher/releases/download/v0.3.10/AstrBot.Launcher_0.3.10_x64-setup.exe#/dl.7z",
+            "hash": "4647dfe04508c29019b1a621a8a62214789498cc02a43145f38813b9ea632e5a"
         }
     },
     "shortcuts": [
