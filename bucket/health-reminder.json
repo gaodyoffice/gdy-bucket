@@ -1,12 +1,12 @@
 {
-    "version": "1.8.5",
+    "version": "1.8.6",
     "description": "Health Reminder - A minimalist, precise and efficient health guardian app.",
     "homepage": "https://github.com/kaima2022/Health-reminder",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/kaima2022/Health-reminder/releases/download/v1.8.5/health-reminder_1.8.5_x64-setup.exe#/dl.7z",
-            "hash": "493fbd34683e30ccd793bb6c2d93ccd0a21408188b3f5036cf29fe9419331b29"
+            "url": "https://github.com/kaima2022/Health-reminder/releases/download/v1.8.6/health-reminder_1.8.6_x64-setup.exe#/dl.7z",
+            "hash": "9177b9b2b26147f323ccbb32b84d7bd512fc3b1e433aed5003a85878dd87d234"
         }
     },
     "shortcuts": [
