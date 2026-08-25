@@ -1,12 +1,12 @@
 {
-    "version": "0.60.2",
+    "version": "0.60.4",
     "description": "将任何 Telegram 文件保存到任何地方（Alist、磁盘、Webdav、S3、Rclone 等）",
     "homepage": "https://github.com/krau/SaveAny-Bot",
     "license": "AGPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/krau/SaveAny-Bot/releases/download/v0.60.2/saveany-bot-v0.60.2-windows-amd64.zip",
-            "hash": "4fc0110f050fd61202fbbb1adb9f7197144db23884b8090dc9ddd915a5b354b0"
+            "url": "https://github.com/krau/SaveAny-Bot/releases/download/v0.60.4/saveany-bot-v0.60.4-windows-amd64.zip",
+            "hash": "eecdacb598dee1e95e22ee7a72aa9483e16585ad384a57d14d2cc8cda26b933d"
         }
     },
     "bin": [
