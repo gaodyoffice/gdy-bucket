@@ -1,12 +1,12 @@
 {
-    "version": "8.28",
+    "version": "8.29",
     "description": "mpv-Yaozhi 精选魔改版 - 回归 mpv 播放内核 - 界面 UI 优化、默认集成众多实用脚本与配置（含 JRE、alass、umpv 等）",
     "homepage": "https://github.com/Yaozhil/mpv-Yaozhi",
     "license": "NOASSERTION",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Yaozhil/mpv-Yaozhi/releases/download/mpv-Yaozhi/Yaozhi-mpv-8.28.7z",
-            "hash": "096471f63061119f62c10a3faa483558ac5564c013c7ca2e8b80bbe376f9986c",
+            "url": "https://github.com/Yaozhil/mpv-Yaozhi/releases/download/mpv-Yaozhi/Yaozhi-mpv-8.29.7z",
+            "hash": "c1398667611f4a8367a4c53b7266bbf1be7a5c7f5135f03171d61e08ec141467",
             "extract_dir": "mpv-Yaozhi"
         }
     },
