@@ -1,0 +1,30 @@
+{
+    "version": "220260517",
+    "description": "基于 JAV 影片元数据刮削与管理工具（Movie metadata scraper）",
+    "homepage": "https://github.com/Hazard804/mdcx",
+    "license": "GPL-3.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Hazard804/mdcx/releases/download/220260517/MDCx-220260517-windows-x86_64-67a7ff78507f6f030439cd0b448fbdfc3e4f4a34.exe#/MDCx.exe",
+            "hash": "5221abb8a1d930facb4d6289b40558d8d42eb4e88e45b83bb0e36437bb66f518"
+        }
+    },
+    "bin": "MDCx.exe",
+    "shortcuts": [
+        [
+            "MDCx.exe",
+            "MDCx"
+        ]
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/Hazard804/mdcx/releases/latest",
+        "regex": "MDCx-(?<version>\\d+)-windows-x86_64-(?<commit>[0-9a-f]+)\\.exe"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Hazard804/mdcx/releases/download/$version/MDCx-$matchVersion-windows-x86_64-$matchCommit.exe#/MDCx.exe"
+            }
+        }
+    }
+}

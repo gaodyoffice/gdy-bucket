@@ -1,0 +1,35 @@
+{
+    "version": "5.0.20",
+    "description": "BoxPlayer - 聚合网盘管理+影视聚合 支持 Windows Linux iOS macOS tvOS Android",
+    "homepage": "https://github.com/gaozhangmin/boxplayer",
+    "license": "GPL-3.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/gaozhangmin/boxplayer/releases/download/v5.0.20/boxplayer-5.0.20-win-x64.exe#/dl.7z",
+            "hash": "d02aaddfcfe5d94171ec5e02706e44b812cd6d81f6186bfe52b5109965ab19ac"
+        },
+        "arm64": {
+            "url": "https://github.com/gaozhangmin/boxplayer/releases/download/v5.0.20/boxplayer-5.0.20-win-arm64.exe#/dl.7z",
+            "hash": "f3346c3b3f3252daac5a65dc9107a4671770003bc142e467a85d6789564af7b3"
+        }
+    },
+    "pre_install": "Get-ChildItem \"$dir\" -Recurse -Filter '*.7z' -ErrorAction SilentlyContinue | ForEach-Object { & 7z x $_.FullName -o\"$dir\" -y }; Get-ChildItem \"$dir\" -Directory | Where-Object { $_.Name -like '`$*' } | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue",
+    "bin": "BoxPlayer.exe",
+    "shortcuts": [
+        [
+            "BoxPlayer.exe",
+            "BoxPlayer"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/gaozhangmin/boxplayer/releases/download/v$version/boxplayer-$version-win-x64.exe#/dl.7z"
+            },
+            "arm64": {
+                "url": "https://github.com/gaozhangmin/boxplayer/releases/download/v$version/boxplayer-$version-win-arm64.exe#/dl.7z"
+            }
+        }
+    }
+}
