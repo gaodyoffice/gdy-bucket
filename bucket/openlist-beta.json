@@ -1,20 +1,20 @@
 {
-    "version": "2026.08.30.100803",
+    "version": "2026.09.01.113120",
     "description": "A new AList Fork to Anti Trust Crisis. A resilient file management and sharing tool.",
     "homepage": "https://github.com/OpenListTeam/OpenList",
     "license": "AGPL-3.0",
     "architecture": {
         "64bit": {
             "url": "https://github.com/OpenListTeam/OpenList/releases/download/beta/openlist-windows-amd64.zip",
-            "hash": "445e5bdf8eb6aafb14286b93c972e285f00f90133805c47bb2fd1751f0f63b6c"
+            "hash": "f101344b4c138f806277f28bb1854b56d941d2ca1078764953fa5494cc666259"
         },
         "32bit": {
             "url": "https://github.com/OpenListTeam/OpenList/releases/download/beta/openlist-windows-386.zip",
-            "hash": "abdf55c3bc7c5d40e9fc73b89365eb5638d7adf3aa195745ff5451442563e7de"
+            "hash": "794d4d2f2daa4f8e7ebd6cfe21327ec54978d7181096d83fc192cabc9411f3b7"
         },
         "arm64": {
             "url": "https://github.com/OpenListTeam/OpenList/releases/download/beta/openlist-windows-arm64.zip",
-            "hash": "3eb88df09416eee780332f8a17586f175abc29cd7b816f2f25a24f80da291b47"
+            "hash": "c407b45f1f15bcddd3371f345deabce3eabb920ef74f8b6ddaf84310167df7b1"
         }
     },
     "bin": [
