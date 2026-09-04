@@ -17,11 +17,7 @@
             "ColorTxt"
         ]
     ],
-    "checkver": {
-        "url": "https://api.github.com/repos/ssnangua/ColorTxt/releases/latest",
-        "jsonpath": "$.tag_name",
-        "regex": "v([\\d.]+)"
-    },
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
