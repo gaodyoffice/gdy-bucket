@@ -1,0 +1,37 @@
+{
+    "version": "2.3.0",
+    "description": "一款关于「音乐」的音乐软件（跨平台）",
+    "homepage": "https://echomusic.cc.cd",
+    "license": "GPL-3.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/hoowhoami/EchoMusic/releases/download/v2.3.0/EchoMusic-2.3.0-Windows-Setup-x64.exe#/dl.7z",
+            "hash": "426858102eb54c64693d706f102c818c33a2a426634dc4b619194e14060bd440"
+        },
+        "arm64": {
+            "url": "https://github.com/hoowhoami/EchoMusic/releases/download/v2.3.0/EchoMusic-2.3.0-Windows-Setup-arm64.exe#/dl.7z",
+            "hash": "cf8a2d179a80d24698356a3114973eeb08ae0d8554252fa9ad932ece28616905"
+        }
+    },
+    "pre_install": "Get-ChildItem \"$dir\" -Recurse -Filter '*.7z' -ErrorAction SilentlyContinue | ForEach-Object { & 7z x $_.FullName -o\"$dir\" -y }; Get-ChildItem \"$dir\" -Directory | Where-Object { $_.Name -like '`$*' } | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue",
+    "bin": "EchoMusic.exe",
+    "shortcuts": [
+        [
+            "EchoMusic.exe",
+            "EchoMusic"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/hoowhoami/EchoMusic"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/hoowhoami/EchoMusic/releases/download/v$version/EchoMusic-$version-Windows-Setup-x64.exe#/dl.7z"
+            },
+            "arm64": {
+                "url": "https://github.com/hoowhoami/EchoMusic/releases/download/v$version/EchoMusic-$version-Windows-Setup-arm64.exe#/dl.7z"
+            }
+        }
+    }
+}
