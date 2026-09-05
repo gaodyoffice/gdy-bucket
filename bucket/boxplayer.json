@@ -1,16 +1,16 @@
 {
-    "version": "5.0.27",
+    "version": "5.0.28",
     "description": "BoxPlayer - 聚合网盘管理+影视聚合 支持 Windows Linux iOS macOS tvOS Android",
     "homepage": "https://github.com/gaozhangmin/boxplayer",
     "license": "GPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/gaozhangmin/boxplayer/releases/download/v5.0.27/boxplayer-5.0.27-win-x64.exe#/dl.7z",
-            "hash": "f1968baec04904c42c7dba7c5f5a47e88bad79e9cf1a8200ba9b9bdd21408e56"
+            "url": "https://github.com/gaozhangmin/boxplayer/releases/download/v5.0.28/boxplayer-5.0.28-win-x64.exe#/dl.7z",
+            "hash": "8093fdb2ff384f6344568e20933eb2539bea4253e7c71737eb827a0c8422c194"
         },
         "arm64": {
-            "url": "https://github.com/gaozhangmin/boxplayer/releases/download/v5.0.27/boxplayer-5.0.27-win-arm64.exe#/dl.7z",
-            "hash": "70954a36f9795d12aa0955e1b1c8f5c821b9ccfe5c4f96620d25e4ed6dcc9d26"
+            "url": "https://github.com/gaozhangmin/boxplayer/releases/download/v5.0.28/boxplayer-5.0.28-win-arm64.exe#/dl.7z",
+            "hash": "7d96ca0c85428a52d90f6fcd1ef3b15029b2d099b6662be586e7fdb32c61d303"
         }
     },
     "pre_install": "Get-ChildItem \"$dir\" -Recurse -Filter '*.7z' -ErrorAction SilentlyContinue | ForEach-Object { & 7z x $_.FullName -o\"$dir\" -y }; Get-ChildItem \"$dir\" -Directory | Where-Object { $_.Name -like '`$*' } | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue",
