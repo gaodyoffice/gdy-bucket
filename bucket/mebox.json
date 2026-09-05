@@ -16,6 +16,7 @@
         }
     },
     "bin": "mebox.exe",
+    "persist": ["data", "cache"],
     "checkver": {
         "url": "https://api.github.com/repos/truewhile/MeBox/releases/latest",
         "jsonpath": "$.tag_name",
