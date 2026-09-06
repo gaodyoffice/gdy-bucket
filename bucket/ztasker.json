@@ -1,0 +1,22 @@
+{
+    "version": "2.3.12",
+    "description": "zTasker 免费平民自动化工具，支持定时/热键/事件触发、键鼠模拟、操作录制、200+ 种任务动作",
+    "homepage": "https://www.everauto.net/",
+    "license": "Freeware",
+    "url": "https://www.everauto.net/down/zTasker_2.3.12_%E7%BB%BF%E8%89%B2%E7%89%88_%E4%B8%8D%E8%A6%81%E6%94%BEC%E7%9B%98.7z",
+    "hash": "772080BB7E634B234B4840CDE02F0E0917C0D1D87A9FB2A0C2249D7C1F26CE1C",
+    "bin": "zTasker.exe",
+    "shortcuts": [
+        [
+            "zTasker.exe",
+            "zTasker"
+        ]
+    ],
+    "checkver": {
+        "url": "https://www.everauto.net/",
+        "regex": "版本：([\\d.]+)"
+    },
+    "autoupdate": {
+        "url": "https://www.everauto.net/down/zTasker_$version_%E7%BB%BF%E8%89%B2%E7%89%88_%E4%B8%8D%E8%A6%81%E6%94%BEC%E7%9B%98.7z"
+    }
+}
