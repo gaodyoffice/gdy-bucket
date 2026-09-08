@@ -1,12 +1,12 @@
 {
-    "version": "3.8.9",
+    "version": "3.8.11",
     "description": "彩读 3.0 书源 × AI+ — 本地 TXT 小说阅读器，支持章节识别、简繁互转、AI 阅读助手、多角色语音朗读等功能",
     "homepage": "https://github.com/ssnangua/ColorTxt",
     "license": "MPL-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ssnangua/ColorTxt/releases/download/v3.8.9/colortxt-3.8.9-Portable.exe#/dl.7z",
-            "hash": "1d4178ad9108edc2de9798c193ba14e3d239abd180aeaf3136811bbcc7dbce8b"
+            "url": "https://github.com/ssnangua/ColorTxt/releases/download/v3.8.11/colortxt-3.8.11-Portable.exe#/dl.7z",
+            "hash": "675189b2e729d44cc9dc123dbdfe3395e7a2e70dcd11e4598c1f38d52d351877"
         }
     },
     "pre_install": "Get-ChildItem \"$dir\" -Recurse -Filter '*.7z' -ErrorAction SilentlyContinue | ForEach-Object { & 7z x $_.FullName -o\"$dir\" -y }; Get-ChildItem \"$dir\" -Directory | Where-Object { $_.Name -like '`$*' } | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue",
