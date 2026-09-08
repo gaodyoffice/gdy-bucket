@@ -1,16 +1,16 @@
 {
-    "version": "2.3.0",
+    "version": "2.3.1",
     "description": "一款关于「音乐」的音乐软件（跨平台）",
     "homepage": "https://echomusic.cc.cd",
     "license": "GPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/hoowhoami/EchoMusic/releases/download/v2.3.0/EchoMusic-2.3.0-Windows-Setup-x64.exe#/dl.7z",
-            "hash": "426858102eb54c64693d706f102c818c33a2a426634dc4b619194e14060bd440"
+            "url": "https://github.com/hoowhoami/EchoMusic/releases/download/v2.3.1/EchoMusic-2.3.1-Windows-Setup-x64.exe#/dl.7z",
+            "hash": "75e9bcbed2b34fe8f5a37f18fff5e05551d4033ac102396c786cc86a04fdfe63"
         },
         "arm64": {
-            "url": "https://github.com/hoowhoami/EchoMusic/releases/download/v2.3.0/EchoMusic-2.3.0-Windows-Setup-arm64.exe#/dl.7z",
-            "hash": "cf8a2d179a80d24698356a3114973eeb08ae0d8554252fa9ad932ece28616905"
+            "url": "https://github.com/hoowhoami/EchoMusic/releases/download/v2.3.1/EchoMusic-2.3.1-Windows-Setup-arm64.exe#/dl.7z",
+            "hash": "dff61eb14e31503a7fd798fa22c51e92cf7d82571424be2012e65f4d54155c08"
         }
     },
     "pre_install": "Get-ChildItem \"$dir\" -Recurse -Filter '*.7z' -ErrorAction SilentlyContinue | ForEach-Object { & 7z x $_.FullName -o\"$dir\" -y }; Get-ChildItem \"$dir\" -Directory | Where-Object { $_.Name -like '`$*' } | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue",
