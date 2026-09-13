@@ -1,12 +1,12 @@
 {
-    "version": "0.15.0",
+    "version": "0.15.1",
     "description": "高效、现代的影片元数据刮削与管理工具，基于 Electron",
     "homepage": "https://github.com/ShotHeadman/mdcz",
     "license": "GPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ShotHeadman/mdcz/releases/download/v0.15.0/MDCz.0.15.0.exe#/dl.7z",
-            "hash": "600e8715a9bd9b45d9a17f1d51061f21aa8f3e780ad7a603e05d63cc3158143c"
+            "url": "https://github.com/ShotHeadman/mdcz/releases/download/v0.15.1/MDCz.0.15.1.exe#/dl.7z",
+            "hash": "a13d102853f6c4ed90c24884a1ef2c6ff2527bdf9794a856b3831cba9f2bbd9b"
         }
     },
     "pre_install": "Get-ChildItem \"$dir\" -Recurse -Filter '*.7z' -ErrorAction SilentlyContinue | ForEach-Object { & 7z x $_.FullName -o\"$dir\" -y }; Get-ChildItem \"$dir\" -Directory | Where-Object { $_.Name -like '`$*' } | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue",
