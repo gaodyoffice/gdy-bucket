@@ -1,17 +1,17 @@
 {
-    "version": "0.1.139",
+    "version": "0.1.140",
     "description": "MeBox 本地私有媒体库管理系统，适合 NAS、小主机、家庭影院，支持媒体刮削、Emby/Jellyfin 客户端协同、STRM 等",
     "homepage": "https://github.com/truewhile/MeBox",
     "license": "GPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/truewhile/MeBox/releases/download/mebox-v0.1.139/mebox_windows_amd64.zip",
-            "hash": "790515b1cd991f7a34a8005522cc4fe38f04e7f47f1ff8205a745139cf8ade45",
+            "url": "https://github.com/truewhile/MeBox/releases/download/mebox-v0.1.140/mebox_windows_amd64.zip",
+            "hash": "0e357964c3aa121d16f51076a9436466cb4e15a3b353e414877bbe0a975053e2",
             "extract_dir": "mebox"
         },
         "arm64": {
-            "url": "https://github.com/truewhile/MeBox/releases/download/mebox-v0.1.139/mebox_windows_arm64.zip",
-            "hash": "57802d3b2d78cffbd4408851b443a45c13be266aa7a9cd41b90d9a1815a39270",
+            "url": "https://github.com/truewhile/MeBox/releases/download/mebox-v0.1.140/mebox_windows_arm64.zip",
+            "hash": "95fd8d15ba2c6ce35774ce4ebafcb206e7e48c6099b2b6bb525eb1eb44b4deb5",
             "extract_dir": "mebox"
         }
     },
