@@ -1,13 +1,13 @@
 {
-    "version": "1.2.0",
+    "version": "1.2.1",
     "description": "基于 Flutter 与 Dart 的跨平台 Hanime1 动画浏览器客户端，支持 Android/iOS/macOS 和 Windows",
     "homepage": "https://github.com/1wc10086/Han1mePlus",
     "license": "AGPL-3.0",
     "innosetup": true,
     "architecture": {
         "64bit": {
-            "url": "https://github.com/1wc10086/Han1mePlus/releases/download/v1.2.0/windows.amd64-setup.exe",
-            "hash": "77b1eee5942e38c6bf147b78694e5a3bcf66118115d88fab7ffb1c9e51261413"
+            "url": "https://github.com/1wc10086/Han1mePlus/releases/download/v1.2.1/windows.amd64-setup.exe",
+            "hash": "980c1f035b35b5ecc347cec069dc9d81607720386dd6fcfac6c059fb91aa512b"
         }
     },
     "bin": "han1me_plus.exe",
