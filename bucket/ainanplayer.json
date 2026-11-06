@@ -1,0 +1,19 @@
+{
+    "version": "4.5.0",
+    "description": "原生高性能影视聚合播放器，支持 CatVod / TVBox 订阅、Emby/Jellyfin/Plex 媒体服与 IPTV 直播",
+    "homepage": "https://github.com/Ainanya21/AinanPlayer",
+    "license": "MIT",
+    "url": "https://github.com/Ainanya21/AinanPlayer/releases/download/v4.5.0/AinanPlayer_v4.5.0_Portable.zip",
+    "hash": "f6154e528d6c0b97075598d384363c84c5c298d72527a033d819b0afe45fa358",
+    "shortcuts": [
+        [
+            "AinanPlayer.exe",
+            "AinanPlayer"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/Ainanya21/AinanPlayer/releases/download/v$version/AinanPlayer_v$version_Portable.zip",
+        "hash": "sha256:$hash"
+    }
+}
