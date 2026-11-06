@@ -1,0 +1,21 @@
+{
+    "version": "4.09",
+    "description": "图片自由拼接工具，在无限画布上拖放、缩放、旋转多张图片并合并导出",
+    "homepage": "https://github.com/duma520/Image_Canvas_Stitcher",
+    "license": "MIT",
+    "url": "https://github.com/duma520/Image_Canvas_Stitcher/releases/download/4.09/Image_Canvas_Stitcher.7z",
+    "hash": "12d9daa656299909f8e2edbe7b8a3013ecdcef70f6aa3ad6f2eb15f57f4dee91",
+    "extract_dir": "Image_Canvas_Stitcher",
+    "shortcuts": [
+        [
+            "Image_Canvas_Stitcher.exe",
+            "Image Canvas Stitcher"
+        ]
+    ],
+    "icon": "icon.ico",
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/duma520/Image_Canvas_Stitcher/releases/download/$version/Image_Canvas_Stitcher.7z",
+        "hash": "sha256:$hash"
+    }
+}
