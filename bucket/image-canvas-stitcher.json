@@ -13,6 +13,14 @@
         ]
     ],
     "icon": "icon.ico",
+    "persist": [
+        "settings.json",
+        "autosave",
+        "history",
+        "backgrounds",
+        "markers",
+        "emojis"
+    ],
     "checkver": "github",
     "autoupdate": {
         "url": "https://github.com/duma520/Image_Canvas_Stitcher/releases/download/$version/Image_Canvas_Stitcher.7z",
