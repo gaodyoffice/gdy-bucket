@@ -1,0 +1,39 @@
+{
+    "version": "0.22.0",
+    "description": "Local-first AI coding agent desktop built on Electron with a Rust host core and user-installable plugins.",
+    "homepage": "https://github.com/vastsa/PI-Desktop",
+    "license": "LGPL-3.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/vastsa/PI-Desktop/releases/download/v0.22.0/PI-Desktop-Portable-0.22.0.zip",
+            "hash": "1a15f304350cb61e67b5619c02061bc4c886271f09725f462c49488743520e7d"
+        }
+    },
+    "bin": [
+        [
+            "PI-Desktop.exe",
+            "pi-desktop"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "PI-Desktop.exe",
+            "PI Desktop"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/vastsa/PI-Desktop",
+        "regex": "v([\\d.]+)$"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/vastsa/PI-Desktop/releases/download/v$version/PI-Desktop-Portable-$version.zip"
+            }
+        },
+        "hash": {
+            "url": "https://api.github.com/repos/vastsa/PI-Desktop/releases",
+            "jsonpath": "$..assets[?(@.browser_download_url == '$url')].digest"
+        }
+    }
+}
