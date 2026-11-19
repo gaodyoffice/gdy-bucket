@@ -1,0 +1,37 @@
+{
+    "version": "2.0.2+114",
+    "description": "小果影视 - Flutter 多端影视应用，手机、平板、电脑和电视分别适配。",
+    "homepage": "https://github.com/Xanerix/guoapp",
+    "license": "GPL-3.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Xanerix/guoapp/releases/download/app-v2.0.2-114/guoapp-2.0.2%2B114-windows-x64.zip",
+            "hash": "86f0ff3144b3b6b81defbe778dd63888cddebc3f5b262abe6e4b01f2cfcafa9b"
+        }
+    },
+    "bin": "guoapp.exe",
+    "shortcuts": [
+        [
+            "guoapp.exe",
+            "小果影视"
+        ]
+    ],
+    "persist": "userdata",
+    "checkver": {
+        "url": "https://api.github.com/repos/Xanerix/guoapp/releases",
+        "jsonpath": "$.[?(@.tag_name =~ /^app-v.+/ )].tag_name",
+        "regex": "app-v(.+)-(\\d+)",
+        "replace": "${1}+${2}"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Xanerix/guoapp/releases/download/app-v$match1-$match2/guoapp-$version-windows-x64.zip"
+            }
+        },
+        "hash": {
+            "url": "https://api.github.com/repos/Xanerix/guoapp/releases",
+            "jsonpath": "$..assets[?(@.browser_download_url == '$url')].digest"
+        }
+    }
+}
