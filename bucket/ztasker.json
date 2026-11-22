@@ -1,8 +1,13 @@
 {
     "version": "2.3.14",
-    "description": "zTasker 免费平民自动化工具，支持定时/热键/事件触发、键鼠模拟、操作录制、200+ 种任务动作",
+    "description": "一键式全能自动化效率工具：定时任务、热键、事件触发、键鼠模拟、操作录制与自动化流程。",
     "homepage": "https://www.everauto.net/",
     "license": "Freeware",
+    "notes": [
+        "绿色版，无需安装。",
+        "程序自带 zTaskerUp 自更新器；升级请用 scoop update，避免自更新与 Scoop 冲突。",
+        "任务与配置保存在程序目录的 User 文件夹，已加 persist，升级不会丢。"
+    ],
     "url": "https://www.everauto.net/down/zTasker_2.3.14_%E7%BB%BF%E8%89%B2%E7%89%88_%E4%B8%8D%E8%A6%81%E6%94%BEC%E7%9B%98.7z",
     "hash": "166266648197bcc8687e4391ad501f976cd183cd8763d8ca589d08f72d8a9e93",
     "bin": "zTasker.exe",
@@ -12,9 +17,10 @@
             "zTasker"
         ]
     ],
+    "persist": "User",
     "checkver": {
         "url": "https://www.everauto.net/",
-        "regex": "版本：([\\d.]+)"
+        "regex": "zTasker_([\\d.]+)_"
     },
     "autoupdate": {
         "url": "https://www.everauto.net/down/zTasker_$version_%E7%BB%BF%E8%89%B2%E7%89%88_%E4%B8%8D%E8%A6%81%E6%94%BEC%E7%9B%98.7z"
