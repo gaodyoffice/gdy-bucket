@@ -1,0 +1,35 @@
+{
+    "version": "0.76.1",
+    "description": "Local-first desktop workspace for persistent AI teammates (Codex, Claude, Grok, OpenCode and more via ACP).",
+    "homepage": "https://github.com/nightly-labs/openbot",
+    "license": "Unknown",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/nightly-labs/openbot/releases/download/v0.76.1/OpenBot-0.76.1-x64.exe#/dl.7z",
+            "hash": "ef8e6a62455abe97c19067d52141b868c02698aa6c94fcdfdbb3296f7f316b36"
+        }
+    },
+    "bin": "OpenBot.exe",
+    "shortcuts": [
+        [
+            "OpenBot.exe",
+            "OpenBot"
+        ]
+    ],
+    "pre_install": [
+        "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-*.7z\" \"$dir\"",
+        "& \"$env:SystemRoot\\System32\\icacls.exe\" \"$dir\" /grant '*S-1-15-2-2:(OI)(CI)(RX)'",
+        "Remove-Item \"$dir\\`$*\", \"$dir\\Uninstall*\" -Force -Recurse -ErrorAction Ignore"
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/nightly-labs/openbot/releases/download/v$version/OpenBot-$version-x64.exe#/dl.7z"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS-windows.txt"
+        }
+    }
+}
