@@ -1,10 +1,9 @@
 {
-    "version": "2.2.0",
+    "version": "2.2.2",
     "description": "全平台影视聚合播放客户端，支持在线观看与内置播放器",
     "homepage": "https://github.com/anonymousjav/AvPlayRelease",
-    "url": "https://github.com/anonymousjav/AvPlayRelease/releases/download/v2.2.0/AvPlay-2.2.0.zip",
-    "hash": "a7270aa3cf9fcee16affee42b3f16119e901bf7060cf93ec9d9883e31650faad",
-    "extract_dir": "AvPlay",
+    "url": "https://github.com/anonymousjav/AvPlayRelease/releases/download/v2.2.2/AvPlay-2.2.2-windows-x64.zip",
+    "hash": "9e2eab726bfacc00b365da7c60f82c18ed46b6ad18135d3c1daecb3662e42267",
     "bin": "AvPlay.exe",
     "shortcuts": [
         [
@@ -14,7 +13,7 @@
     ],
     "checkver": "github",
     "autoupdate": {
-        "url": "https://github.com/anonymousjav/AvPlayRelease/releases/download/v$version/AvPlay-$version.zip",
+        "url": "https://github.com/anonymousjav/AvPlayRelease/releases/download/v$version/AvPlay-$version-windows-x64.zip",
         "hash": "sha256:$hash"
     }
 }
