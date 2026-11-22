@@ -1,12 +1,12 @@
 {
-    "version": "3.0.1",
+    "version": "3.40",
     "description": "极简 Windows 桌面便签工具。让桌面上有几张安静、可用、不会打扰人的纸。",
     "homepage": "https://github.com/snownico0722/PaperTodo",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/snownico0722/PaperTodo/releases/download/v3.0.1/PaperTodo-v3.0.1-win-x64-self-contained-compressed.exe#/PaperTodo.exe",
-            "hash": "099a04d69e47db0237d4a706d94752e96fa0e6e371cc5eb8cbd87c864d21b981"
+            "url": "https://github.com/snownico0722/PaperTodo/releases/download/v3.40/PaperTodo-v3.40-win-x64-self-contained.exe#/PaperTodo.exe",
+            "hash": "efe334e7cb23437d6623b154ba9a6e79dd1368eb04b6d49b30b82517994836fd"
         }
     },
     "pre_install": [
@@ -29,7 +29,7 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/snownico0722/PaperTodo/releases/download/v$version/PaperTodo-v$version-win-x64-self-contained-compressed.exe#/PaperTodo.exe"
+                "url": "https://github.com/snownico0722/PaperTodo/releases/download/v$version/PaperTodo-v$version-win-x64-self-contained.exe#/PaperTodo.exe"
             }
         }
     }
