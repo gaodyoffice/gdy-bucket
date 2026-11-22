@@ -1,15 +1,19 @@
 {
-    "version": "0.16.0",
+    "version": "0.22.0",
     "description": "高效、现代的影片元数据刮削与管理工具，基于 Electron",
     "homepage": "https://github.com/ShotHeadman/mdcz",
     "license": "GPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ShotHeadman/mdcz/releases/download/v0.16.0/MDCz.0.16.0.exe#/dl.7z",
-            "hash": "bafcce43aa9b61a6d922f267677bde21961afa2931b92f512a0a113a83211837"
+            "url": "https://github.com/ShotHeadman/mdcz/releases/download/v0.22.0/MDCz-0.22.0-win-x64-setup.exe#/dl.7z",
+            "hash": "21664217634d03396c94838838cce882ada69c1317a183e50b9e58ddd0bf33bf"
         }
     },
-    "pre_install": "Get-ChildItem \"$dir\" -Recurse -Filter '*.7z' -ErrorAction SilentlyContinue | ForEach-Object { & 7z x $_.FullName -o\"$dir\" -y }; Get-ChildItem \"$dir\" -Directory | Where-Object { $_.Name -like '`$*' } | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue",
+    "pre_install": [
+        "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-*.7z\" \"$dir\"",
+        "& \"$env:SystemRoot\\System32\\icacls.exe\" \"$dir\" /grant '*S-1-15-2-2:(OI)(CI)(RX)'",
+        "Remove-Item \"$dir\\`$*\", \"$dir\\Uninstall*\" -Force -Recurse -ErrorAction Ignore"
+    ],
     "bin": "MDCz.exe",
     "shortcuts": [
         [
@@ -21,7 +25,10 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/ShotHeadman/mdcz/releases/download/v$version/MDCz.$version.exe#/dl.7z"
+                "url": "https://github.com/ShotHeadman/mdcz/releases/download/v$version/MDCz-$version-win-x64-setup.exe#/dl.7z",
+                "hash": {
+                    "url": "$baseurl/SHA256SUMS.txt"
+                }
             }
         }
     }
