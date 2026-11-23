@@ -1,12 +1,12 @@
 {
-    "version": "0.16.0",
+    "version": "0.16.1",
     "description": "Sakura Media - 为 NAS 用户打造全平台一站式 Jav 影视归类神器（Windows Flutter 桌面版）",
     "homepage": "https://github.com/tinypinglite/sakuramedia",
     "license": "GPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/tinypinglite/sakuramedia/releases/download/v0.16.0/sakuramedia-windows-v0.16.0-setup-unsigned.exe",
-            "hash": "44663b8d88ae0ba229c6e8a0e2b62a9e739d8e91b5b9ee1cf07031ef42a65645"
+            "url": "https://github.com/tinypinglite/sakuramedia/releases/download/v0.16.1/sakuramedia-windows-v0.16.1-setup-unsigned.exe",
+            "hash": "fa52725a5b10c3e41eaa230b9f39883ee74c9d54edab3453ae0a0a66dff4ee52"
         }
     },
     "innosetup": true,
