@@ -1,5 +1,5 @@
 {
-    "version": "0.9.1",
+    "version": "0.9.0",
     "description": "Hermes Agent CN desktop app - Windows-first desktop client with isolated Hermes Agent core (Tauri).",
     "homepage": "https://github.com/Eynzof/Hermes-CN-Desktop",
     "license": "Unknown",
@@ -10,8 +10,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Eynzof/Hermes-CN-Desktop/releases/download/v0.9.1/Hermes.Agent.CN.Desktop_0.9.1_x64-windows-portable.zip",
-            "hash": "55fc66593e1be9bc2b2085fd0093e86aa610cadf7afe3942253d150d4265c215",
+            "url": "https://github.com/Eynzof/Hermes-CN-Desktop/releases/download/v0.9.0/Hermes.Agent.CN.Desktop_0.9.0_x64-windows-portable.zip",
+            "hash": "0428ea1660af8066524a81537995789acbeb19fc07d62bfa307004d0591b980b",
             "extract_dir": "Hermes Agent CN Desktop Portable"
         }
     },
