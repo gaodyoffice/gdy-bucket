@@ -1,0 +1,37 @@
+{
+    "version": "5.9.15",
+    "description": "A cross-platform auto-proxy client based on the Sing-box universal proxy toolchain.",
+    "homepage": "https://hiddify.com",
+    "license": "GPL-3.0-only",
+    "notes": [
+        "上游 extras 桶清单把 bin 写成 HiddifyCli.exe，但 5.9.15 起该文件已改名为 HiddifyCore.exe，会导致 shim 失败。本清单已修正。",
+        "HiddifyCore.exe 即原 HiddifyCli（内部命令名仍是 HiddifyCli）。"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Windows-Portable-x64.zip",
+            "hash": "3b1b15ba141dfc6103a6f0b11c11c845bcb3aad6fb0644376433006a31c9bcef"
+        }
+    },
+    "extract_dir": "Hiddify",
+    "bin": [
+        ["HiddifyCore.exe", "hiddify-cli"]
+    ],
+    "shortcuts": [
+        [
+            "Hiddify.exe",
+            "Hiddify"
+        ]
+    ],
+    "persist": "hiddify_portable_data",
+    "checkver": {
+        "github": "https://github.com/hiddify/hiddify-app"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/hiddify/hiddify-app/releases/download/v$version/Hiddify-Windows-Portable-x64.zip"
+            }
+        }
+    }
+}
