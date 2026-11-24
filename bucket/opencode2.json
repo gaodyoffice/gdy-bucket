@@ -1,23 +1,23 @@
 {
-    "version": "2.4.0",
+    "version": "2.4.1",
     "description": "The open source AI coding agent.",
     "homepage": "https://github.com/anomalyco/opencode",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/anomalyco/opencode/releases/download/v2.4.0/opencode-windows-x64.zip",
-            "hash": "16f22561cc174f01e4679401641f9a7cc30f0505508e0e47d89bac98959b662d"
+            "url": "https://github.com/anomalyco/opencode/releases/download/v2.4.1/opencode-windows-x64.zip",
+            "hash": "831e00806531fabb184533ef85fead96eb92287cab2d0f21db7daaa494e75083"
         },
         "arm64": {
-            "url": "https://github.com/anomalyco/opencode/releases/download/v2.4.0/opencode-windows-arm64.zip",
-            "hash": "146a715d36996141b1c1d76ad10cc32003f688dfbe650e3aa76e02222f55ad64"
+            "url": "https://github.com/anomalyco/opencode/releases/download/v2.4.1/opencode-windows-arm64.zip",
+            "hash": "03ccc3d6a9b46ab082cbf7f5f86ff07c4bfcd7b802dbafe1614c257b1a96df8e"
         }
     },
     "bin": "opencode.exe",
     "checkver": {
         "url": "https://api.github.com/repos/anomalyco/opencode/releases",
         "jsonpath": "$..tag_name",
-        "regex": "^v([\\d.]+)$",
+        "regex": "\"v(\\d+\\.\\d+\\.\\d+)\"",
         "max": "99.0.0"
     },
     "autoupdate": {
