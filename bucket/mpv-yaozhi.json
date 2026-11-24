@@ -1,8 +1,12 @@
 {
     "version": "9.2",
-    "description": "mpv-Yaozhi 精选魔改版 - 回归 mpv 播放内核 - 界面 UI 优化、默认集成众多实用脚本与配置（含 JRE、alass、umpv 等）",
+    "description": "mpv-Yaozhi 精选魔改版 - 重构 mpv 播放内核 - 内置 UI 优化、默认加载多项实用脚本与配置，含 JRE、alass、umpv 等。",
     "homepage": "https://github.com/Yaozhil/mpv-Yaozhi",
     "license": "NOASSERTION",
+    "notes": [
+        "上游已改用 Yaoplayer 命名，版本号从 9.2 重置为 1.x，资产名也从 Yaozhi-mpv-*.7z 变成 Yaoplayer-*.7z，自动更新会误判成降级，已停用。",
+        "手工更新时：取非 prerelease 的最新 release，下载 Yaoplayer-<版本>.7z，改 version / url / hash；tag 带全角括号，注意转义。"
+    ],
     "architecture": {
         "64bit": {
             "url": "https://github.com/Yaozhil/mpv-Yaozhi/releases/download/mpv-Yaozhi/Yaozhi-mpv-9.2.7z",
@@ -22,16 +26,5 @@
             "mpv-Yaozhi"
         ]
     ],
-    "persist": "portable_config",
-    "checkver": {
-        "url": "https://api.github.com/repos/Yaozhil/mpv-Yaozhi/releases/latest",
-        "regex": "Yaozhi-mpv-([\\d.]+)\\.7z"
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/Yaozhil/mpv-Yaozhi/releases/download/mpv-Yaozhi/Yaozhi-mpv-$version.7z"
-            }
-        }
-    }
+    "persist": "portable_config"
 }

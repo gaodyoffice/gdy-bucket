@@ -1,8 +1,12 @@
 {
     "version": "0.5.3",
-    "description": "Jav 视频管理工具，包含：刮削，下载，播放。",
+    "description": "Jav 视频管理工具，支持浏览、搜索与播放。",
     "homepage": "https://github.com/ddmoyu/javm",
     "license": "MIT",
+    "notes": [
+        "上游仓库 ddmoyu/javm 已返回 404（删除或转私有），自动更新已停用，清单停留在 0.5.3。",
+        "找到新地址后手工改 homepage / url / hash 并补回 checkver。"
+    ],
     "architecture": {
         "64bit": {
             "url": "https://github.com/ddmoyu/javm/releases/download/v0.5.3/javm_0.5.3_x64-setup.exe#/dl.7z",
@@ -15,13 +19,5 @@
             "javm.exe",
             "JAVM"
         ]
-    ],
-    "checkver": "github",
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/ddmoyu/javm/releases/download/v$version/javm_$version_x64-setup.exe#/dl.7z"
-            }
-        }
-    }
+    ]
 }

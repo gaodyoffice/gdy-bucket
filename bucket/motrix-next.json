@@ -1,26 +1,35 @@
 {
-    "version": "3.9.6",
-    "description": "A full-featured download manager — rebuilt from the ground up.",
-    "homepage": "https://motrix-next.pages.dev",
+    "version": "4.1.2",
+    "description": "A full-featured download manager rebuilt from the ground up.",
+    "homepage": "https://github.com/AnInsomniacy/rayburst",
     "license": "MIT",
+    "notes": [
+        "上游已由 Motrix Next 更名为 Rayburst，仓库迁移到 AnInsomniacy/rayburst，资产前缀也从 MotrixNext_ 改成 Rayburst_。",
+        "清单文件名保留 motrix-next 以免打断已安装副本；安装后快捷方式显示为 Rayburst，主程序是 rayburst.exe。"
+    ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/AnInsomniacy/motrix-next/releases/download/v3.9.6/MotrixNext_3.9.6_x64-setup.exe#/dl.7z",
-            "hash": "84e297662adeee3f9a92829e677b3c0083117dcf3f7af6e5e45d6f5ccf34d016"
+            "url": "https://github.com/AnInsomniacy/rayburst/releases/download/v4.1.2/Rayburst_4.1.2_x64-setup.exe#/dl.7z",
+            "hash": "0be39ea3ef4bb66264908cecebbcd63c55db53784db333d17681af46b1843fbb"
         }
     },
-    "pre_install": "Remove-Item -Path \"$dir\\`$*\" -Force -Recurse",
+    "pre_install": [
+        "Remove-Item -Path \"$dir\\`$*\" -Force -Recurse -ErrorAction Ignore",
+        "Remove-Item -Path \"$dir\\uninstall.exe\" -Force -ErrorAction Ignore"
+    ],
     "shortcuts": [
         [
-            "motrix-next.exe",
-            "Motrix Next"
+            "rayburst.exe",
+            "Rayburst"
         ]
     ],
-    "checkver": "github",
+    "checkver": {
+        "github": "https://github.com/AnInsomniacy/rayburst"
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/AnInsomniacy/motrix-next/releases/download/v$version/MotrixNext_$version_x64-setup.exe#/dl.7z"
+                "url": "https://github.com/AnInsomniacy/rayburst/releases/download/v$version/Rayburst_$version_x64-setup.exe#/dl.7z"
             }
         }
     }
