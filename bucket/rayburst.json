@@ -4,8 +4,7 @@
     "homepage": "https://github.com/AnInsomniacy/rayburst",
     "license": "MIT",
     "notes": [
-        "上游已由 Motrix Next 更名为 Rayburst，仓库迁移到 AnInsomniacy/rayburst，资产前缀也从 MotrixNext_ 改成 Rayburst_。",
-        "清单文件名保留 motrix-next 以免打断已安装副本；安装后快捷方式显示为 Rayburst，主程序是 rayburst.exe。"
+        "本包原名 motrix-next，上游已更名为 Rayburst（仓库 AnInsomniacy/rayburst），资产前缀 MotrixNext_ 也改成 Rayburst_。"
     ],
     "architecture": {
         "64bit": {
