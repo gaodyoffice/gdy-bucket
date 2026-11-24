@@ -13,7 +13,6 @@
     ],
     "checkver": "github",
     "autoupdate": {
-        "url": "https://github.com/Ainanya21/AinanPlayer/releases/download/v$version/AinanPlayer_v$version_Portable.zip",
-        "hash": "sha256:$hash"
+        "url": "https://github.com/Ainanya21/AinanPlayer/releases/download/v$version/AinanPlayer_v$version_Portable.zip"
     }
 }

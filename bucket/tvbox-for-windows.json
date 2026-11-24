@@ -21,7 +21,6 @@
     "checkver": "github",
     "autoupdate": {
         "url": "https://github.com/blueberry2568/TVBox-for-Windows/releases/download/v$version/TVBox-x64-$version.zip",
-        "extract_dir": "TVBox-x64-$version",
-        "hash": "sha256:$hash"
+        "extract_dir": "TVBox-x64-$version"
     }
 }

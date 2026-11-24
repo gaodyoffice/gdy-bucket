@@ -21,7 +21,6 @@
     ],
     "checkver": "github",
     "autoupdate": {
-        "url": "https://github.com/wanvfx/ProxyNodeHub/releases/download/$version/ProxyNodeHub_v0.0.1_self-contained.zip",
-        "hash": "sha256:$hash"
+        "url": "https://github.com/wanvfx/ProxyNodeHub/releases/download/$version/ProxyNodeHub_v0.0.1_self-contained.zip"
     }
 }

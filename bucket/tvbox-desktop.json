@@ -20,7 +20,6 @@
     "persist": "data",
     "checkver": "github",
     "autoupdate": {
-        "url": "https://github.com/hgtuj5688/tvbox-desktop/releases/download/v$version/TVBox.Desktop-$version-x64.zip",
-        "hash": "sha256:$hash"
+        "url": "https://github.com/hgtuj5688/tvbox-desktop/releases/download/v$version/TVBox.Desktop-$version-x64.zip"
     }
 }

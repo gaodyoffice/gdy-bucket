@@ -23,11 +23,9 @@
     ],
     "checkver": {
         "github": "https://github.com/duma520/Image_Canvas_Stitcher",
-        "regex": "^([\\d.]+)$",
-        "max": "4.09"
+        "regex": "^([\\d.]+)$"
     },
     "autoupdate": {
-        "url": "https://github.com/duma520/Image_Canvas_Stitcher/releases/download/$version/Image_Canvas_Stitcher.7z",
-        "hash": "sha256:$hash"
+        "url": "https://github.com/duma520/Image_Canvas_Stitcher/releases/download/$version/Image_Canvas_Stitcher.7z"
     }
 }
