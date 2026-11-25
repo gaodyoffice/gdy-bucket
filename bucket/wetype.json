@@ -54,7 +54,7 @@
     "uninstaller": {
         "script": [
             "$app = Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*' -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -eq '微信输入法' } | Select-Object -First 1",
-            "if (-not $app) { error '没有找到微信输入法卸载信息。'; exit 1 }",
+            "if (-not $app) { error '注册表里没有微信输入法的卸载信息，系统安装可能已损坏。请用管理员 PowerShell 重跑安装包修复：& ''D:\\Program Files\\Scoop\\cache\\wetype#3.0.3.11_3#e6fce89.exe'' /s'; exit 1 }",
             "$uninstaller = $app.UninstallString.Trim('\"')",
             "if (-not (Test-Path $uninstaller)) {",
             "    error \"卸载程序不存在：$uninstaller。系统里的微信输入法安装已不完整，请用管理员 PowerShell 重跑安装包修复：& 'D:\\Program Files\\Scoop\\cache\\wetype#3.0.3.11_3#e6fce89.exe' /s\"",
