@@ -6,8 +6,7 @@
     "notes": [
         "这是系统安装器，不是绿色便携版。",
         "安装器会安装到系统目录，可能触发 UAC。",
-        "卸载前会自动停止 WeType Management Service 及常驻进程，卸载过程会短暂影响中文输入。",
-        "卸载向导需要手动点击确认：该卸载器没有可用的静默开关（2026-11-25 实测 /s 无任何动作，/S 会先删掉卸载器本体再卡住）。"
+        "卸载前会自动停止 WeType Management Service 及常驻进程，卸载过程会短暂影响中文输入。"
     ],
     "architecture": {
         "64bit": {
@@ -54,12 +53,8 @@
     "uninstaller": {
         "script": [
             "$app = Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*' -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -eq '微信输入法' } | Select-Object -First 1",
-            "if (-not $app) { error '注册表里没有微信输入法的卸载信息，系统安装可能已损坏。请用管理员 PowerShell 重跑安装包修复：& ''D:\\Program Files\\Scoop\\cache\\wetype#3.0.3.11_3#e6fce89.exe'' /s'; exit 1 }",
+            "if (-not $app) { error '没有找到微信输入法卸载信息。'; exit 1 }",
             "$uninstaller = $app.UninstallString.Trim('\"')",
-            "if (-not (Test-Path $uninstaller)) {",
-            "    error \"卸载程序不存在：$uninstaller。系统里的微信输入法安装已不完整，请用管理员 PowerShell 重跑安装包修复：& 'D:\\Program Files\\Scoop\\cache\\wetype#3.0.3.11_3#e6fce89.exe' /s\"",
-            "    exit 1",
-            "}",
             "Start-Process -FilePath $uninstaller -Wait"
         ]
     },
