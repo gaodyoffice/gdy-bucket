@@ -5,15 +5,10 @@
     "license": "GPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ShotHeadman/mdcz/releases/download/v0.23.0/MDCz-0.23.0-win-x64-setup.exe#/dl.7z",
-            "hash": "5131a18bf12e05b2f71a25ff1d6ae38d690d49c4eb0e355a065ee640f07a608c"
+            "url": "https://github.com/ShotHeadman/mdcz/releases/download/v0.23.0/MDCz-0.23.0-win-x64-portable.zip",
+            "hash": "b98b6bc6632630aafae9ef1c4673e58606aa4723cc9f6db0bfffd928dc2a9c0f"
         }
     },
-    "pre_install": [
-        "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-*.7z\" \"$dir\"",
-        "& \"$env:SystemRoot\\System32\\icacls.exe\" \"$dir\" /grant '*S-1-15-2-2:(OI)(CI)(RX)'",
-        "Remove-Item \"$dir\\`$*\", \"$dir\\Uninstall*\" -Force -Recurse -ErrorAction Ignore"
-    ],
     "bin": "MDCz.exe",
     "shortcuts": [
         [
@@ -25,10 +20,7 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/ShotHeadman/mdcz/releases/download/v$version/MDCz-$version-win-x64-setup.exe#/dl.7z",
-                "hash": {
-                    "url": "$baseurl/SHA256SUMS.txt"
-                }
+                "url": "https://github.com/ShotHeadman/mdcz/releases/download/v$version/MDCz-$version-win-x64-portable.zip"
             }
         }
     }
