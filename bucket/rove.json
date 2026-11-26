@@ -1,0 +1,19 @@
+{
+    "version": "0.1.3",
+    "description": "一个 Windows 文件管理器。",
+    "homepage": "https://github.com/cap153/rove",
+    "license": "Unknown",
+    "url": "https://github.com/cap153/rove/releases/download/v0.1.3/rove.exe",
+    "hash": "5f709c2a629118a17d5b9fbc0a0f541999773c3da3dd938a4cb78bd3c9aa8645",
+    "bin": "rove.exe",
+    "shortcuts": [
+        [
+            "rove.exe",
+            "Rove"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/cap153/rove/releases/download/v$version/rove.exe"
+    }
+}
