@@ -29,7 +29,7 @@
         ]
     ],
     "checkver": {
-        "url": "https://api.github.com/repos/anomalyco/opencode/releases",
+        "url": "https://gh-proxy.com/https://api.github.com/repos/anomalyco/opencode/releases?per_page=30",
         "jsonpath": "$..tag_name",
         "regex": "\"v(\\d+\\.\\d+\\.\\d+)\""
     },
