@@ -11,11 +11,11 @@
     "architecture": {
         "64bit": {
             "url": "https://download.z.weixin.qq.com/app/win/WeTypeSetup_3.0.3.11_3.exe#/WeTypeSetup.exe",
-            "hash": "bcee3ec93fc6751fc08a2a73bf4b4aa20d78b6cae7de14c84f45db61e4bf0c86"
+            "hash": "7ec49332039ab4c049191b66558f4568d5e33c35d97439ac02a64f1d69ad8f3a"
         },
         "arm64": {
             "url": "https://download.z.weixin.qq.com/app/win/WeTypeSetup_3.0.3.11_3.exe#/WeTypeSetup.exe",
-            "hash": "bcee3ec93fc6751fc08a2a73bf4b4aa20d78b6cae7de14c84f45db61e4bf0c86"
+            "hash": "7ec49332039ab4c049191b66558f4568d5e33c35d97439ac02a64f1d69ad8f3a"
         }
     },
     "pre_uninstall": [
