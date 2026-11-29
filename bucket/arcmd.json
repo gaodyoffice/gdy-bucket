@@ -1,5 +1,5 @@
 {
-    "version": "0.5.3",
+    "version": "0.5.4",
     "description": "ArcMD —— 原生 Markdown 编辑器（Go/MyGo 编写，120Hz 流畅、本地优先）",
     "homepage": "https://arcmd.wl.do",
     "license": "MIT",
@@ -11,8 +11,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Ciao1019/ArcMD/releases/download/v0.5.3/arcmd-0.5.3-windows-amd64.zip",
-            "hash": "2be8e14bff75ad2ac20d8d752a8eb99847fa923f6afe5f1df3380c3628bf325d"
+            "url": "https://github.com/Ciao1019/ArcMD/releases/download/v0.5.4/arcmd-0.5.4-windows-amd64.zip",
+            "hash": "77c5b429a91d6836abba19ef5eb9739b3d9d3820b4a8e97ab3e8cbc6e5b7a253"
         }
     },
     "pre_install": [
