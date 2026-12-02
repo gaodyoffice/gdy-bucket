@@ -1,12 +1,12 @@
 {
-    "version": "0.81.3",
+    "version": "0.82.0",
     "description": "Local-first desktop workspace for persistent AI teammates (Codex, Claude, Grok, OpenCode and more via ACP).",
     "homepage": "https://github.com/nightly-labs/openbot",
     "license": "Unknown",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/nightly-labs/openbot/releases/download/v0.81.3/OpenBot-0.81.3-x64.exe#/dl.7z",
-            "hash": "b7f99abe1617be1518c16e60ade40c764638fc69a55de11e43b8a7101467f724"
+            "url": "https://github.com/nightly-labs/openbot/releases/download/v0.82.0/OpenBot-0.82.0-x64.exe#/dl.7z",
+            "hash": "a03761d8cdc3e9494c4915bcb26d48366cf00ec0902f44be12f59260ce69f584"
         }
     },
     "bin": "OpenBot.exe",
