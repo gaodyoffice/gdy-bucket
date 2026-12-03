@@ -9,7 +9,7 @@
     "只处理本地盘符路径；「选择文件夹」类对话框不支持。"
   ],
   "url": "https://github.com/gaodyoffice/DialogFollow/releases/download/v1.0.3/dialogfollow-1.0.3.zip",
-  "hash": "5161151dc8b9edb7e7626f7e07abef807d58a67013f5ae12ce30a1ba0183a66",
+  "hash": "5161151dc8b9edb7e7626f7e07abbef807d58a67013f5ae12ce30a1ba0183a66",
   "bin": "DialogFollow.exe",
   "shortcuts": [
     [
