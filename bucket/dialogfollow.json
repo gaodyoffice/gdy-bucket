@@ -1,5 +1,5 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Open/Save dialogs jump to the folder you last used in Explorer (works with Qt self-drawn dialogs such as WPS).",
   "homepage": "https://github.com/gaodyoffice/DialogFollow",
   "license": "Freeware",
@@ -8,8 +8,8 @@
     "开机自启：把 scoop 的 shim 或 exe 快捷方式放进 shell:startup，或写 HKCU Run。",
     "只处理本地盘符路径；「选择文件夹」类对话框不支持。"
   ],
-  "url": "https://github.com/gaodyoffice/DialogFollow/releases/download/v1.0.2/dialogfollow-1.0.2.zip",
-  "hash": "59651bc1be7a5aeb4d4e044bfb50531d8784fd9bb07166b04794014933c6a28f",
+  "url": "https://github.com/gaodyoffice/DialogFollow/releases/download/v1.0.3/dialogfollow-1.0.3.zip",
+  "hash": "5161151dc8b9edb7e7626f7e07abef807d58a67013f5ae12ce30a1ba0183a66",
   "bin": "DialogFollow.exe",
   "shortcuts": [
     [
