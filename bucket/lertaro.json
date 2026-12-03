@@ -1,0 +1,71 @@
+{
+    "version": "5.14.1",
+    "description": "File search and productivity launcher with instant NTFS indexing, plugin support and LAN transfer.",
+    "homepage": "https://github.com/Lertaro/Lertaro",
+    "license": "MIT",
+    "notes": [
+        "便携版，本体装在 Scoop 的 apps 目录，不写 Program Files。",
+        "首次启动 Lertaro.App.exe 会请求管理员权限注册索引服务 LertaroService；服务注册后，升级与卸载同样需要管理员权限。",
+        "需要 .NET 10 Desktop Runtime。缺失时以管理员身份运行 current\\install-dotnet-runtime.bat，或从 https://dotnet.microsoft.com/download/dotnet/10.0 安装。",
+        "设置存放在 %LOCALAPPDATA% 与 %ProgramData% 下，scoop uninstall 不会删除。",
+        "卸载时脚本会自动停止并删除 LertaroService、清理 lertaro:// 协议与开机启动项；UAC 弹窗请允许。"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Lertaro/Lertaro/releases/download/v5.14.1/Lertaro-Portable.zip",
+            "hash": "2dcad210483e28e3b84b0507ba2d66b2a1a3e96e84f31d263c98f1a12b00d5cd"
+        },
+        "arm64": {
+            "url": "https://github.com/Lertaro/Lertaro/releases/download/v5.14.1/Lertaro-Portable-arm64.zip",
+            "hash": "fb30f69374c87579ce72d7dca731eb44a7a134ce548cb51880465ad8faa0e039"
+        }
+    },
+    "extract_dir": "Lertaro",
+    "bin": [
+        [
+            "Lertaro.App.exe",
+            "lertaro"
+        ],
+        "lff.exe"
+    ],
+    "shortcuts": [
+        [
+            "Lertaro.App.exe",
+            "Lertaro"
+        ]
+    ],
+    "pre_install": [
+        "Get-Process -Name 'Lertaro.App', 'Lertaro.Service', 'lff' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue",
+        "$desktop = Get-ChildItem 'C:\\Program Files\\dotnet\\shared\\Microsoft.WindowsDesktop.App' -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -like '10.*' }",
+        "if (-not $desktop) { warn '未检测到 .NET 10 Desktop Runtime，Lertaro 启动会失败。装完以管理员身份运行 $dir\\install-dotnet-runtime.bat。' }"
+    ],
+    "uninstaller": {
+        "script": [
+            "Get-Process -Name 'Lertaro.App', 'Lertaro.Service', 'lff' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue",
+            "Start-Sleep -Milliseconds 800",
+            "if (Get-Service -Name 'LertaroService' -ErrorAction SilentlyContinue) {",
+            "    $inner = 'sc.exe stop LertaroService >$null 2>&1; $n = 0; while ($n -lt 30 -and (Get-Service LertaroService -ErrorAction SilentlyContinue).Status -ne \"Stopped\") { Start-Sleep -Seconds 1; $n++ }; sc.exe delete LertaroService >$null 2>&1'",
+            "    try {",
+            "        Start-Process -FilePath 'powershell.exe' -ArgumentList '-NoProfile', '-WindowStyle', 'Hidden', '-Command', $inner -Verb RunAs -Wait -ErrorAction Stop",
+            "    } catch {",
+            "        warn '未能以管理员身份删除 LertaroService，请手动执行：sc.exe stop LertaroService & sc.exe delete LertaroService'",
+            "    }",
+            "}",
+            "Remove-Item 'HKCU:\\Software\\Classes\\lertaro' -Recurse -Force -ErrorAction SilentlyContinue",
+            "Remove-ItemProperty 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run' -Name 'Lertaro' -Force -ErrorAction SilentlyContinue"
+        ]
+    },
+    "checkver": {
+        "github": "https://github.com/Lertaro/Lertaro"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Lertaro/Lertaro/releases/download/v$version/Lertaro-Portable.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/Lertaro/Lertaro/releases/download/v$version/Lertaro-Portable-arm64.zip"
+            }
+        }
+    }
+}
