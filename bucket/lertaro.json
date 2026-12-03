@@ -36,8 +36,10 @@
     ],
     "pre_install": [
         "Get-Process -Name 'Lertaro.App', 'Lertaro.Service', 'lff' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue",
+        "$official = Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{D37D0B75-B5E3-40D9-92EE-429C7D4D7F2A}_is1' -ErrorAction SilentlyContinue",
+        "if ($official) { warn \"检测到官方安装器版已装在 $($official.InstallLocation)，与便携版共用 LertaroService 和 lertaro:// 注册，会互相覆盖。建议先 scoop uninstall --global lertaro-np 或从控制面板卸载其中一个。\" }",
         "$desktop = Get-ChildItem 'C:\\Program Files\\dotnet\\shared\\Microsoft.WindowsDesktop.App' -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -like '10.*' }",
-        "if (-not $desktop) { warn '未检测到 .NET 10 Desktop Runtime，Lertaro 启动会失败。装完以管理员身份运行 $dir\\install-dotnet-runtime.bat。' }"
+        "if (-not $desktop) { warn \"未检测到 .NET 10 Desktop Runtime，Lertaro 启动会失败。装完以管理员身份运行 $dir\\install-dotnet-runtime.bat。\" }"
     ],
     "uninstaller": {
         "script": [
