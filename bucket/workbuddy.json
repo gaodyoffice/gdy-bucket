@@ -1,0 +1,53 @@
+{
+    "version": "5.12.3.45607466",
+    "description": "Tencent WorkBuddy: a full-scenario AI workbench desktop client.",
+    "homepage": "https://www.workbuddy.ai",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://www.workbuddy.ai/document/term"
+    },
+    "notes": [
+        "安装/升级前会先杀掉正在运行的 WorkBuddy 进程，避免文件占用导致更新失败。",
+        "这是 electron-builder 打包：Scoop 先解 dl.7z 外壳，再解内层 app-*.7z。",
+        "程序内有官方自更新；用 Scoop 管理时建议在设置里关掉自动更新，否则会和 Scoop 的版本记录打架。",
+        "用户数据在 %APPDATA% 与 %LOCALAPPDATA%，卸载不删。",
+        "注意：新版是「启动器 + versions\\<版本>\\ 多版本目录」布局，快捷方式指向 versions 下的 WorkBuddyAI-app.exe。autoupdate 升级后版本目录会变，需同步更新 shortcuts 路径再 scoop reset workbuddy 重建快捷方式。"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://download.codebuddy.ai/workbuddy/saas/win32-x64-user/WorkBuddy-win32-x64-user-5.12.3.45607466-0c00400a.exe#/dl.7z",
+            "hash": "fd51dec34c8ee42dae0d6bf62e40c1a7ba2e2cf72f3eaf4ff95f4580d46f338f"
+        }
+    },
+    "pre_install": [
+        "Get-Process -Name 'WorkBuddyAI', 'WorkBuddyShareTarget', 'RepairApp' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue",
+        "Start-Sleep -Milliseconds 600"
+    ],
+    "installer": {
+        "script": [
+            "$inner = Get-ChildItem -Path \"$dir\\`$PLUGINSDIR\" -Filter 'app*.7z' -ErrorAction SilentlyContinue | Select-Object -First 1",
+            "if (-not $inner) { $inner = Get-ChildItem -Path $dir -Recurse -Filter 'app*.7z' -ErrorAction SilentlyContinue | Select-Object -First 1 }",
+            "if (-not $inner) { error '找不到内层 app-*.7z，安装包结构可能已变化，请检查上游打包方式'; exit 1 }",
+            "Expand-7zipArchive -Path $inner.FullName -DestinationPath $dir",
+            "Remove-Item \"$dir\\`$*\", \"$dir\\Uninst*\" -Force -Recurse -ErrorAction Ignore"
+        ]
+    },
+    "shortcuts": [
+        [
+            "versions\\5.12.3\\WorkBuddyAI-app.exe",
+            "WorkBuddy AI"
+        ]
+    ],
+    "checkver": {
+        "url": "https://www.workbuddy.ai/v2/update?platform=workbuddy-win32-x64-user",
+        "jsonpath": "$.url",
+        "regex": "WorkBuddy-win32-x64-user-([\\d.]+)-([0-9a-f]+)\\.exe"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://download.codebuddy.ai/workbuddy/saas/win32-x64-user/WorkBuddy-win32-x64-user-$match1-$match2.exe#/dl.7z"
+            }
+        }
+    }
+}
