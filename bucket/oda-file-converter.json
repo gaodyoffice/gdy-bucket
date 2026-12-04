@@ -1,0 +1,20 @@
+{
+    "version": "27.10.0",
+    "description": "Free batch converter between DWG, DXF and DWF drawing versions.",
+    "homepage": "https://www.opendesign.com/guestfiles/oda_file_converter",
+    "license": "Freeware",
+    "notes": [
+        "Scoop 直接把 MSI 解包成绿色版使用，不需要管理员权限，也不写注册表。",
+        "官网直链会 301 到只有 60 秒有效期的 S3 预签名地址，且限速很死；aria2 多线程会因分块重连超时大量 403，下载失败时关掉 aria2 重试：scoop config aria2-enabled false。",
+        "版本号只出现在重定向文件名里（..._27.10.msi），无法用 checkver 抓取，因此没有 autoupdate；官方换包后需手动更新 version 与 hash。"
+    ],
+    "url": "https://www.opendesign.com/guestfiles/get?filename=ODAFileConverter_QT6_vc16_amd64dll.msi#/oda.msi",
+    "hash": "10a409fe2c920560576754243ad0b51744bec1d9091f8f8e7417add0e857f63d",
+    "bin": "ODAFileConverter.exe",
+    "shortcuts": [
+        [
+            "ODAFileConverter.exe",
+            "ODA File Converter"
+        ]
+    ]
+}
