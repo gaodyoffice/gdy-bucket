@@ -1,0 +1,38 @@
+{
+    "version": "0.17.4",
+    "description": "Rime Weasel (小狼毫): a modular, extensible input method engine for Windows.",
+    "homepage": "https://rime.im",
+    "license": "GPL-3.0-or-later",
+    "notes": [
+        "安装需要管理员权限（会装到 C:\\Program Files\\Rime 并注册输入法），会弹一次 UAC。",
+        "装完在托盘右键小狼毫图标 → 重新部署；配合 gdy/rime-wanxiang 与 gdy/rime-wanxiang-model 才有万象方案。",
+        "卸载会调用自带的 uninstall.exe，同样需要管理员。"
+    ],
+    "url": "https://github.com/rime/weasel/releases/download/0.17.4/weasel-0.17.4.0-installer.exe#/weasel-installer.exe",
+    "hash": "cf509534a8f5f8af9c98ed7cbb8f135439f145a8cbe7e50ede42bb5b5ab45c29",
+    "installer": {
+        "script": [
+            "$p = Start-Process -FilePath \"$dir\\weasel-installer.exe\" -ArgumentList '/S' -Verb RunAs -Wait -PassThru",
+            "if ($p.ExitCode -ne 0) { error \"Weasel 安装失败，退出码 $($p.ExitCode)\"; exit $p.ExitCode }"
+        ]
+    },
+    "pre_uninstall": [
+        "Get-Process -Name 'WeaselServer', 'WeaselDeployer', 'WeaselIME' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue",
+        "Start-Sleep -Milliseconds 800"
+    ],
+    "uninstaller": {
+        "script": [
+            "$u = Join-Path $env:ProgramFiles 'Rime\\uninstall.exe'",
+            "if (Test-Path $u) {",
+            "    $p = Start-Process -FilePath $u -ArgumentList '/S' -Verb RunAs -Wait -PassThru",
+            "    if ($p.ExitCode -ne 0) { warn \"Weasel 卸载返回 $($p.ExitCode)\" }",
+            "} else { warn '未找到 C:\\Program Files\\Rime\\uninstall.exe，可能已被手动卸载' }"
+        ]
+    },
+    "checkver": {
+        "github": "https://github.com/rime/weasel"
+    },
+    "autoupdate": {
+        "url": "https://github.com/rime/weasel/releases/download/$version/weasel-$version.0-installer.exe#/weasel-installer.exe"
+    }
+}
