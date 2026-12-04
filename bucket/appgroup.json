@@ -1,13 +1,12 @@
 {
     "version": "1.6.0",
-    "description": "Organize shortcuts into groups in your taskbar, desktop, and start menu",
+    "description": "Organize shortcuts into groups in your taskbar, desktop, and start menu.",
     "homepage": "https://github.com/iandiv/AppGroup",
     "license": "MIT",
     "architecture": {
         "64bit": {
             "url": "https://github.com/iandiv/AppGroup/releases/download/v1.6.0/AppGroup_v1.6.0.win-x64.zip",
-            "hash": "5b8272f6deed5b14b52192e090a1cd8c244f22b5e4b7849b3ada39582c555bf9",
-            "extract_dir": "AppGroup_v1.6.0.win-x64"
+            "hash": "5b8272f6deed5b14b52192e090a1cd8c244f22b5e4b7849b3ada39582c555bf9"
         }
     },
     "bin": "AppGroup.exe",
@@ -17,12 +16,13 @@
             "App Group"
         ]
     ],
-    "checkver": "github",
+    "checkver": {
+        "github": "https://github.com/iandiv/AppGroup"
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/iandiv/AppGroup/releases/download/v$version/AppGroup_v$version.win-x64.zip",
-                "extract_dir": "AppGroup_v$version.win-x64"
+                "url": "https://github.com/iandiv/AppGroup/releases/download/v$version/AppGroup_v$version.win-x64.zip"
             }
         }
     }
