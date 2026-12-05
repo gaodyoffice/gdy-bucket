@@ -3,6 +3,10 @@
     "description": "全平台影视聚合播放客户端，支持在线观看与内置播放器",
     "license": "Unknown",
     "homepage": "https://github.com/anonymousjav/AvPlayRelease",
+    "notes": [
+        "上游仓库被 GitHub 封禁：API 返回 403 Repository access blocked，release 资产仍可下载。",
+        "因此不写 checkver / autoupdate（写了每次 excavator 都会报错），有新版本只能手工改 version、url、hash。"
+    ],
     "url": "https://github.com/anonymousjav/AvPlayRelease/releases/download/v2.2.2/AvPlay-2.2.2-windows-x64.zip",
     "hash": "9e2eab726bfacc00b365da7c60f82c18ed46b6ad18135d3c1daecb3662e42267",
     "bin": "AvPlay.exe",
@@ -11,9 +15,5 @@
             "AvPlay.exe",
             "AvPlay"
         ]
-    ],
-    "checkver": "github",
-    "autoupdate": {
-        "url": "https://github.com/anonymousjav/AvPlayRelease/releases/download/v$version/AvPlay-$version-windows-x64.zip"
-    }
+    ]
 }
