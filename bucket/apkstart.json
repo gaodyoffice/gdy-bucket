@@ -8,7 +8,8 @@
         "运行时、AVD、已装应用、图标都在 %APPDATA%\\apkstart，scoop uninstall 不会删除（通常 2 GB 以上，不需要时手动删该目录）。",
         "默认开机自启并常驻托盘；安装 APK 后会注册 .apk 文件关联（HKCU\\Software\\Classes）。",
         "与官方安装版、微软商店版共用 %APPDATA%\\apkstart，混装前先卸载其中一个。",
-        "卸载会清理 .apk 关联、开机自启项与 HKCU\\Software\\ApkStart，但保留上面的数据目录。"
+        "卸载会清理 .apk 关联、开机自启项与 HKCU\\Software\\ApkStart，但保留上面的数据目录。",
+        "若系统里装了 android-clt，ApkStart 会复用它的 adb 并监听 5044 端口；卸载脚本会先杀掉该 adb，否则它的工作目录会锁住版本目录导致删不掉。"
     ],
     "architecture": {
         "64bit": {
@@ -25,6 +26,7 @@
     ],
     "pre_uninstall": [
         "Get-Process -Name 'ApkStart' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue",
+        "Get-CimInstance Win32_Process -Filter \"Name='adb.exe'\" -ErrorAction SilentlyContinue | Where-Object { $_.CommandLine -match 'tcp:5044' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }",
         "Start-Sleep -Milliseconds 800"
     ],
     "uninstaller": {
