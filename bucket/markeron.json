@@ -1,12 +1,12 @@
 {
-    "version": "2.38.2",
+    "version": "2.40.0",
     "description": "轻量级（约 1.5MB）开源屏幕标注工具，支持点击穿透模式与键盘优先快捷键，适用于演示、教学、会议与录屏",
     "homepage": "https://github.com/ifer47/markeron",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ifer47/markeron/releases/download/v2.38.2/MarkerOn_2.38.2_x64_portable.zip",
-            "hash": "a508e83dcf5f33f3359b5735a625d0ad7c63c8e38c99523cb84b41c91082cfd5"
+            "url": "https://github.com/ifer47/markeron/releases/download/v2.40.0/MarkerOn_2.40.0_x64_portable.zip",
+            "hash": "d0fb56b02370a8649923fbd3ee4202fdc6fc6473bbcac30c574ffd5c57450946"
         }
     },
     "bin": "MarkerOn.exe",
