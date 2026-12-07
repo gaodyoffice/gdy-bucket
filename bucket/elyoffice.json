@@ -1,5 +1,5 @@
 {
-    "version": "0.1.18",
+    "version": "0.1.20",
     "description": "Offline-first desktop office suite: documents, sheets, slides, PDF, mail, Git and Markdown in one installer.",
     "homepage": "https://github.com/ELY-Open-Source/ElyOffice",
     "license": "MIT",
@@ -12,8 +12,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ELY-Open-Source/ElyOffice/releases/download/v0.1.18/ElyOffice-0.1.18-windows-x86_64-setup.exe",
-            "hash": "ca923097ce4aa12a40d8a31cdffbc2f072bd75c1adf3ff1e0ec7cefb86460967"
+            "url": "https://github.com/ELY-Open-Source/ElyOffice/releases/download/v0.1.20/ElyOffice-0.1.20-windows-x86_64-setup.exe",
+            "hash": "dab09f442eb7515ddc4ee49b4fbdb3de5afc8c70f3e57463deddd0ece67e1e43"
         }
     },
     "pre_install": [
@@ -62,9 +62,7 @@
         "if (Test-Path \"$dir\\uninstall.exe\") { Copy-Item \"$dir\\uninstall.exe\" \"$dir\\scoop-uninstall.exe\" -Force }"
     ],
     "uninstaller": {
-        "script": [
-            "if (Test-Path \"$dir\\scoop-uninstall.exe\") { Start-Process -FilePath \"$dir\\scoop-uninstall.exe\" -ArgumentList '/S', \"_?=$dir\" -Wait }"
-        ]
+        "script": "if (Test-Path \"$dir\\scoop-uninstall.exe\") { Start-Process -FilePath \"$dir\\scoop-uninstall.exe\" -ArgumentList '/S', \"_?=$dir\" -Wait }"
     },
     "checkver": {
         "github": "https://github.com/ELY-Open-Source/ElyOffice"
