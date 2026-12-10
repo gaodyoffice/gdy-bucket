@@ -11,7 +11,7 @@
         "这是 electron-builder 打包：Scoop 先解 dl.7z 外壳，再解内层 app-*.7z。",
         "程序内有官方自更新；用 Scoop 管理时建议在设置里关掉自动更新，否则会和 Scoop 的版本记录打架。",
         "用户数据在 %APPDATA% 与 %LOCALAPPDATA%，卸载不删。",
-        "注意：新版是「启动器 + versions\\<版本>\\ 多版本目录」布局，快捷方式指向 versions 下的 WorkBuddyAI-app.exe。autoupdate 升级后版本目录会变，需同步更新 shortcuts 路径再 scoop reset workbuddy 重建快捷方式。"
+        "注意：新版是「启动器 + versions\\<版本>\\ 多版本目录」布局。快捷方式由 post_install 动态指向 versions 下最新的 WorkBuddyAI-app.exe，升级后自动跟随，不需要改清单；如果快捷方式丢了，跑 `scoop reset workbuddy` 或重装。"
     ],
     "architecture": {
         "64bit": {
@@ -32,11 +32,19 @@
             "Remove-Item \"$dir\\`$*\", \"$dir\\Uninst*\" -Force -Recurse -ErrorAction Ignore"
         ]
     },
-    "shortcuts": [
-        [
-            "versions\\5.12.3\\WorkBuddyAI-app.exe",
-            "WorkBuddy AI"
-        ]
+    "post_install": [
+        "$exe = Get-ChildItem -Path \"$dir\\versions\" -Recurse -Filter 'WorkBuddyAI-app.exe' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1",
+        "if (-not $exe) { warn 'WorkBuddyAI-app.exe not found under versions\\'; return }",
+        "$lnk = Join-Path ([Environment]::GetFolderPath('Programs')) 'WorkBuddy AI.lnk'",
+        "$ws = New-Object -ComObject WScript.Shell",
+        "$s = $ws.CreateShortcut($lnk)",
+        "$s.TargetPath = $exe.FullName",
+        "$s.WorkingDirectory = $exe.DirectoryName",
+        "$s.IconLocation = ($exe.FullName + ',0')",
+        "$s.Save()"
+    ],
+    "post_uninstall": [
+        "Remove-Item -LiteralPath (Join-Path ([Environment]::GetFolderPath('Programs')) 'WorkBuddy AI.lnk') -Force -ErrorAction SilentlyContinue"
     ],
     "checkver": {
         "url": "https://www.workbuddy.ai/v2/update?platform=workbuddy-win32-x64-user",
