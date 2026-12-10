@@ -16,7 +16,10 @@
     "post_install": [
         "$exe = Get-ChildItem -Path $dir -Recurse -Filter 'Maye.exe' -ErrorAction SilentlyContinue | Select-Object -First 1",
         "if (-not $exe) { warn 'Maye.exe not found under install dir'; return }",
-        "$lnk = Join-Path ([Environment]::GetFolderPath('Programs')) 'Maye.lnk'",
+        "$programs = [Environment]::GetFolderPath('Programs')",
+        "$appsDir = Join-Path $programs 'Scoop Apps'",
+        "New-Item -ItemType Directory -Path $appsDir -Force | Out-Null",
+        "$lnk = Join-Path $appsDir 'Maye.lnk'",
         "$ws = New-Object -ComObject WScript.Shell",
         "$s = $ws.CreateShortcut($lnk)",
         "$s.TargetPath = $exe.FullName",
@@ -25,7 +28,9 @@
         "$s.Save()"
     ],
     "post_uninstall": [
-        "Remove-Item -LiteralPath (Join-Path ([Environment]::GetFolderPath('Programs')) 'Maye.lnk') -Force -ErrorAction SilentlyContinue"
+        "$programs = [Environment]::GetFolderPath('Programs')",
+        "Remove-Item -LiteralPath (Join-Path $programs 'Scoop Apps\\Maye.lnk') -Force -ErrorAction SilentlyContinue",
+        "Remove-Item -LiteralPath (Join-Path $programs 'Maye.lnk') -Force -ErrorAction SilentlyContinue"
     ],
     "persist": [
         "cache",
