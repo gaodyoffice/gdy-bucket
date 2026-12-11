@@ -1,0 +1,28 @@
+{
+    "version": "2026.11.14",
+    "description": "免费、源代码公开的 Windows 系统重装工具（WIM/ESD/SWM/GHO/ISO 部署、备份、WinPE、BitLocker）",
+    "homepage": "https://letrecovery.net",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "notes": [
+        "需要管理员权限运行（快捷方式启动会弹 UAC）。",
+        "便携版约 228 MB，内置 WinPE 镜像 bin\\pe\\LetRecovery_PE.wim。",
+        "用户配置 config.json 已 persist，升级不丢。",
+        "程序自带增量更新；用 Scoop 升级时以 Scoop 管理的版本为准，不要混用两套更新。"
+    ],
+    "url": "https://github.com/NORMAL-EX/LetRecovery/releases/download/2026.11.14/LetRecovery.7z",
+    "hash": "90b117476ab7f3898914c8ad042463c5a0c1219736bd6c91551c89223187f768",
+    "persist": "config.json",
+    "bin": "LetRecovery.exe",
+    "shortcuts": [
+        [
+            "LetRecovery.exe",
+            "LetRecovery"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/NORMAL-EX/LetRecovery"
+    },
+    "autoupdate": {
+        "url": "https://github.com/NORMAL-EX/LetRecovery/releases/download/$version/LetRecovery.7z"
+    }
+}
