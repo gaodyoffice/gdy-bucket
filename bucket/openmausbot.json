@@ -1,12 +1,12 @@
 {
-    "version": "0.1.203",
+    "version": "0.1.204",
     "description": "Open-source Grok Bot alternative with a virtual machine that bots can use.",
     "homepage": "https://github.com/milind-soni/OpenMausBot",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.203/OpenMausBot-0.1.203-setup.exe#/dl.7z",
-            "hash": "6000375944925656fc5b4f4fb4d99e8ddcbf7e2903c140992a696482530352ea"
+            "url": "https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.204/OpenMausBot-0.1.204-setup.exe#/dl.7z",
+            "hash": "464c207606076f2b0fa28cffd113c21e64467fbc742967a24ead3b3aa8fcab16"
         }
     },
     "pre_install": [
