@@ -1,5 +1,5 @@
 {
-    "version": "0.5.2",
+    "version": "0.6.0",
     "description": "开源下载管理器（Rust 编写，支持 HTTP/FTP/BT/磁力/m3u8/网页视频）",
     "homepage": "https://misterdownloadmanager.com/",
     "license": "GPL-3.0-only",
@@ -10,8 +10,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.5.2/MisterDownloadManager-0.5.2-portable.zip",
-            "hash": "0907a6c6aed5c4967e89549e883147d2b33b073e6f8b0d914dff84d32f3b7cf7"
+            "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.6.0/MisterDownloadManager-0.6.0-portable.zip",
+            "hash": "dc854808602f54776d2e479b3093751d79c81e573283c25b8fe61a342fad854c"
         }
     },
     "pre_install": [
