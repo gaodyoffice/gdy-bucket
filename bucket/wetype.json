@@ -5,6 +5,7 @@
     "license": "Freeware",
     "notes": [
         "系统级安装器：装到 C:\\Program Files\\Tencent\\WeType 并注册 WeType Management Service，需要管理员权限。",
+        "安装器静默模式会执行 DeleteAllProfileCache，清空 %USERPROFILE%\\AppData\\LocalLow\\Tencent\\WeType\\Dict 词库；本清单已用 pre_install 备份到 persist、post_install 自动恢复，换机器同样生效。",
         "卸载会先自动停服务、杀 wetype_* 进程，过程会短暂中断中文输入。",
         "卸载向导需要手动点击：该卸载器没有可用的静默开关（实测 /s 无动作、/S 会删掉卸载器本体）。",
         "上游可能用同一版本号重发安装包，导致 hash 校验失败；遇到就重新算 sha256 并更新清单。"
@@ -19,6 +20,20 @@
             "hash": "e77bbc9264aa0464e0b2f0846d19915000401fa79082b04755e9e99f6a876f3c"
         }
     },
+    "pre_install": [
+        "# 备份词库：安装器 /s 静默模式会 DeleteAllProfileCache，必须先备份",
+        "$bk = Join-Path $persist_dir 'Dict-before-install'",
+        "$src = Join-Path $env:USERPROFILE 'AppData\\LocalLow\\Tencent\\WeType\\Dict'",
+        "if (Test-Path $src) {",
+        "    if (Test-Path $bk) { Remove-Item $bk -Recurse -Force -ErrorAction SilentlyContinue }",
+        "    New-Item -ItemType Directory $persist_dir -Force | Out-Null",
+        "    Copy-Item $src $bk -Recurse -Force -ErrorAction Stop",
+        "    $n = (Get-ChildItem $bk -Recurse -Force -ErrorAction SilentlyContinue | Measure-Object).Count",
+        "    Write-Host \"已备份词库 -> $bk（$n 项）\"",
+        "} else {",
+        "    Write-Host '没有词库目录（首次安装），跳过备份'",
+        "}"
+    ],
     "installer": {
         "script": [
             "$installer = \"$dir\\WeTypeSetup.exe\"",
@@ -36,14 +51,38 @@
         ]
     },
     "post_install": [
-        "$svc = Get-Service -Name 'WeType Management Service' -ErrorAction SilentlyContinue",
-        "if (-not $svc) {",
+        "# 恢复词库：安装器已清空 Dict，把 pre_install 的备份拷回去（合并，不删安装器新建的文件）",
+        "$bk = Join-Path $persist_dir 'Dict-before-install'",
+        "$dst = Join-Path $env:USERPROFILE 'AppData\\LocalLow\\Tencent\\WeType\\Dict'",
+        "if (Test-Path $bk) {",
+        "    $svc = Get-Service -Name 'WeType Management Service' -ErrorAction SilentlyContinue",
+        "    if ($svc -and $svc.Status -eq 'Running') { Stop-Service -Name 'WeType Management Service' -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 2 }",
+        "    New-Item -ItemType Directory $dst -Force | Out-Null",
+        "    Copy-Item \"$bk\\*\" $dst -Recurse -Force -ErrorAction SilentlyContinue",
+        "    Remove-Item $bk -Recurse -Force -ErrorAction SilentlyContinue",
+        "    $n = (Get-ChildItem $dst -Recurse -Force -ErrorAction SilentlyContinue | Measure-Object).Count",
+        "    Write-Host \"已恢复安装前的词库（当前 $n 项）\"",
+        "    if ($svc) { Start-Service -Name 'WeType Management Service' -ErrorAction SilentlyContinue }",
+        "} else {",
+        "    Write-Host '没有安装前的词库备份，跳过恢复'",
+        "}",
+        "$svc2 = Get-Service -Name 'WeType Management Service' -ErrorAction SilentlyContinue",
+        "if (-not $svc2) {",
         "    error '安装结束了，但没有注册 WeType Management Service，安装可能未生效。'",
         "    exit 1",
         "}",
-        "Write-Host \"WeType Management Service: $($svc.Status)\""
+        "Write-Host \"WeType Management Service: $($svc2.Status)\""
     ],
     "pre_uninstall": [
+        "# 卸载前把词库留一份到 persist，重装后 post_install 会自动拉回来",
+        "$bk = Join-Path $persist_dir 'Dict-before-uninstall'",
+        "$src = Join-Path $env:USERPROFILE 'AppData\\LocalLow\\Tencent\\WeType\\Dict'",
+        "if (Test-Path $src) {",
+        "    if (Test-Path $bk) { Remove-Item $bk -Recurse -Force -ErrorAction SilentlyContinue }",
+        "    New-Item -ItemType Directory $persist_dir -Force | Out-Null",
+        "    Copy-Item $src $bk -Recurse -Force -ErrorAction SilentlyContinue",
+        "    Write-Host \"已备份词库 -> $bk\"",
+        "}",
         "$identity = [Security.Principal.WindowsIdentity]::GetCurrent()",
         "$principal = [Security.Principal.WindowsPrincipal]::new($identity)",
         "if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {",
