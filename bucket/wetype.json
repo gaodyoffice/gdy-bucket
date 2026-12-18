@@ -74,8 +74,8 @@
         "Write-Host \"WeType Management Service: $($svc2.Status)\""
     ],
     "pre_uninstall": [
-        "# 卸载前把词库留一份到 persist，重装后 post_install 会自动拉回来",
-        "$bk = Join-Path $persist_dir 'Dict-before-uninstall'",
+        "# 卸载前也把词库留一份到 persist（与 pre_install 同名，重装时 post_install 直接能取到）",
+        "$bk = Join-Path $persist_dir 'Dict-before-install'",
         "$src = Join-Path $env:USERPROFILE 'AppData\\LocalLow\\Tencent\\WeType\\Dict'",
         "if (Test-Path $src) {",
         "    if (Test-Path $bk) { Remove-Item $bk -Recurse -Force -ErrorAction SilentlyContinue }",
