@@ -19,8 +19,8 @@
         }
     },
     "pre_install": [
-        "7z x \"$dir\\.rdata\" -o\"$dir\\_tar\" -y",
-        "7z x \"$dir\\_tar\\.rdata~\" -o\"$dir\" -y",
+        "7z x \"$dir\\.rdata\" -o\"$dir\\_tar\" -y; if (!(Test-Path \"$dir\\_tar\\.rdata~\")) { throw 'opencode2-desktop: zstd 层解包失败' }",
+        "7z x \"$dir\\_tar\\.rdata~\" -o\"$dir\" -y; if (!(Test-Path \"$dir\\opencode-desktop.exe\")) { throw 'opencode2-desktop: tar 层解包失败' }",
         "Remove-Item \"$dir\\.rsrc\",\"$dir\\.rdata\",\"$dir\\.data\",\"$dir\\.pdata\",\"$dir\\.text\",\"$dir\\.tls\",\"$dir\\.reloc\",\"$dir\\_RDATA\",\"$dir\\CERTIFICATE\",\"$dir\\_tar\" -Recurse -Force -ErrorAction Ignore"
     ],
     "shortcuts": [
