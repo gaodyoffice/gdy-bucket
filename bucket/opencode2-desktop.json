@@ -5,7 +5,8 @@
     "license": "MIT",
     "notes": [
         "For OpenCode v1 Desktop, install 'versions/opencode1-desktop'",
-        "The v2 configuration is incompatible with v1."
+        "The v2 configuration is incompatible with v1.",
+        "2.6.3 起安装器改为 PE 内嵌 zstd、zstd 内是 tar；pre_install 从 `.rdata` 逐层解包，快捷方式为 opencode-desktop.exe。"
     ],
     "architecture": {
         "64bit": {
@@ -18,13 +19,13 @@
         }
     },
     "pre_install": [
-        "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-*.7z\" \"$dir\"",
-        "& \"$env:SystemRoot\\System32\\icacls.exe\" \"$dir\" /grant '*S-1-15-2-2:(OI)(CI)(RX)'",
-        "Remove-Item \"$dir\\`$*\", \"$dir\\Uninstall*\" -Force -Recurse -ErrorAction Ignore"
+        "7z x \"$dir\\.rdata\" -o\"$dir\\_tar\" -y",
+        "7z x \"$dir\\_tar\\.rdata~\" -o\"$dir\" -y",
+        "Remove-Item \"$dir\\.rsrc\",\"$dir\\.rdata\",\"$dir\\.data\",\"$dir\\.pdata\",\"$dir\\.text\",\"$dir\\.tls\",\"$dir\\.reloc\",\"$dir\\_RDATA\",\"$dir\\CERTIFICATE\",\"$dir\\_tar\" -Recurse -Force -ErrorAction Ignore"
     ],
     "shortcuts": [
         [
-            "OpenCode.exe",
+            "opencode-desktop.exe",
             "opencode2-desktop"
         ]
     ],
