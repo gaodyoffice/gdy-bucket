@@ -1,5 +1,5 @@
 {
-    "version": "0.1.7689",
+    "version": "0.1.7706",
     "description": "Magpie - AI 网关与桌面应用，兼容 CLI 子命令（web --gateway / web --no-open 等）",
     "homepage": "https://github.com/yetone/magpie-releases",
     "license": "Unknown",
@@ -8,8 +8,8 @@
         "程序自带自动更新（.magpie-update）：它自我更新后，scoop 记录的版本号会与实际文件不一致，属正常现象。",
         "已有手动安装的副本（如 D:\\OpenCode\\其他工具\\magpie）不受本包影响，两者路径独立。"
     ],
-    "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.7689/magpie-windows-amd64.exe",
-    "hash": "2336e459497bd2ac4593508afd5932d44ce6b1642463788a3894cd471279bef3",
+    "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.7706/magpie-windows-amd64.exe",
+    "hash": "ca3a8b0934c58a068c81ef674ad3c26ad4761c3c28ab1affde832694f8e48177",
     "bin": [
         [
             "magpie-windows-amd64.exe",
