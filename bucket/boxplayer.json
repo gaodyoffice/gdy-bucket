@@ -1,12 +1,12 @@
 {
-    "version": "6.0.14",
+    "version": "6.0.15",
     "description": "BoxPlayer - 聚合网盘管理+影视聚合 支持 Windows Linux iOS macOS tvOS Android",
     "homepage": "https://github.com/gaozhangmin/boxplayer",
     "license": "GPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/gaozhangmin/boxplayer/releases/download/v6.0.14/boxplayer-6.0.14-win-x64.exe#/dl.7z",
-            "hash": "4e0a8619a0ed5820ab8cfb0f639d3d311eb5955734d26106941739c64d003d8f"
+            "url": "https://github.com/gaozhangmin/boxplayer/releases/download/v6.0.15/boxplayer-6.0.15-win-x64.exe#/dl.7z",
+            "hash": "0e92333f998c342f944b9dd9de8f472a2408d80c4d7af1dd46c00ce9e795b77e"
         }
     },
     "pre_install": "Get-ChildItem \"$dir\" -Recurse -Filter '*.7z' -ErrorAction SilentlyContinue | ForEach-Object { & 7z x $_.FullName -o\"$dir\" -y }; Get-ChildItem \"$dir\" -Directory | Where-Object { $_.Name -like '`$*' } | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue",
