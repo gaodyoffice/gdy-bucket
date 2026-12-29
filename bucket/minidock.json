@@ -1,14 +1,15 @@
 {
-    "version": "3.0.0",
-    "description": "极简 Windows dock 栏：纯 C + Win32，单文件免安装，无 Electron / .NET / VC++ 运行库依赖。",
+    "version": "4.1.2",
+    "description": "极简 Windows dock 栏与顶部状态栏，单文件纯 C 实现，窗口预览、应用组、任务栏通知红点",
     "homepage": "https://wang01116.github.io/MiniDock",
-    "license": "Unknown",
+    "license": "MIT",
     "notes": [
-        "配置与图标缓存在 %APPDATA%\\MiniDock（MiniDock.ini + icons），卸载不会删除。",
-        "无需管理员权限；首次运行 Dock 出现在屏幕底部。"
+        "配置文件与图标在 %APPDATA%\\MiniDock（MiniDock.ini + icons），卸载不会删除",
+        "首次启动后 Dock 出现在屏幕底部，可在设置里改到底 / 顶 / 左 / 右，或启用『专注模式』存多套布局",
+        "状态栏『通知』组件会接管微信 / QQ / Telegram / 邮件的任务栏闪烁与未读数，在图标上打红点"
     ],
-    "url": "https://github.com/wang01116/MiniDock/releases/download/v3.0.0/MiniDock-3.0.0-portable.zip",
-    "hash": "fa23b5df5081d25aa3ebfa59774a8dcae662c4c1073593e382275a70cbde8e5c",
+    "url": "https://github.com/wang01116/MiniDock/releases/download/v4.1.2/MiniDock-4.1.2.exe",
+    "hash": "08cd13ea1bcc7816e538ca3bdf706ed0d00276c934d34068c2cfdd6d7ab7b48d",
     "pre_install": [
         "$exe = Get-ChildItem \"$dir\\MiniDock-*.exe\" | Select-Object -First 1",
         "if ($exe) { Rename-Item -LiteralPath $exe.FullName -NewName 'MiniDock.exe' }"
@@ -24,6 +25,6 @@
         "github": "https://github.com/wang01116/MiniDock"
     },
     "autoupdate": {
-        "url": "https://github.com/wang01116/MiniDock/releases/download/v$version/MiniDock-$version-portable.zip"
+        "url": "https://github.com/wang01116/MiniDock/releases/download/v$version/MiniDock-$version.exe"
     }
 }
