@@ -1,0 +1,40 @@
+{
+    "version": "9.9.38.261216",
+    "description": "腾讯 QQ NT（Windows 桌面客户端，Electron 架构）",
+    "homepage": "https://im.qq.com/pcqq/index.shtml",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://ti.qq.com/agreement/index.html"
+    },
+    "notes": [
+        "多账号同时登录：登录页把鼠标移到带「记住密码」的头像上，右侧浮出 '+'，点它添加第二个号；官方上限 3 个账号同时在线。",
+        "Scoop 不持久化 QQ 数据：聊天记录在 '%UserProfile%\\Documents\\Tencent Files'，运行产物在 '%AppData%\\Tencent'。",
+        "腾讯 2026-09 起把 NT 安装包迁到 qqfile/QQNTV2，裸链接对一切脚本下载器返回 403（Lego 网关），必须带 sign 参数才放行。",
+        "本清单 url 走 GitHub 镜像分发（LaelLuo/scoop 的 qqnt-<版本> Release asset），hash 与该版本官方包一致：2026-12-30 用官网 GetSign 签名下载实测 sha256 = bc4d2872c1deddb0473869f789d6a214bfb44ca5c8a9f51864370e5196cebbc6。",
+        "官方签名下载（镜像失效时兜底）：POST https://im.qq.com/http2rpc/gotrpc/noauth/trpc.qqntv2.urlsign.UrlSign/GetSign，header x-oidb={\"uint32_command\":\"0x9b8e\",\"uint32_service_type\":1}，body {\"url\":\"<裸包URL>\"}，取返回 data.url 下载；签名有效期不到 1 小时。",
+        "本机 GitHub 直连不通，url 带 gh-proxy.com 前缀；镜像失效时改回 https://github.com/... 直链或换其它 GitHub 加速即可，hash 不变。",
+        "升级走人工：先按上一条拿到新版包、算 sha256，再改 version / url / hash 三处（上游需签名且 GitHub 直连不通，autoupdate 无法自动取 digest）。"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://gh-proxy.com/https://github.com/LaelLuo/scoop/releases/download/qqnt-9.9.38.261216/qqnt-9.9.38.261216-x64.exe#/dl.7z",
+            "hash": "bc4d2872c1deddb0473869f789d6a214bfb44ca5c8a9f51864370e5196cebbc6"
+        }
+    },
+    "extract_dir": "Files",
+    "shortcuts": [
+        [
+            "QQ.exe",
+            "QQ"
+        ]
+    ],
+    "checkver": {
+        "script": [
+            "# cdn-go.cn 会给部分节点发过期缓存，Accept-Encoding 不能为空（见 ScoopInstaller/Extras#15916）",
+            "$headers = @{ 'Accept-Encoding' = 'gzip' }",
+            "(Invoke-WebRequest -Uri 'https://cdn-go.cn/qq-web/im.qq.com_new/latest/rainbow/windowsConfig.js' -UseBasicParsing -Headers $headers).Content"
+        ],
+        "regex": "\"version\":\"([\\d.]+)\",\"updateDate\":\"\\d{2}(\\d{2})-(\\d{2})-(\\d{2})\"",
+        "replace": "${1}.${2}${3}${4}"
+    }
+}
