@@ -5,7 +5,8 @@
     "license": "GPL-3.0-only",
     "notes": [
         "上游 extras 桶清单把 bin 写成 HiddifyCli.exe，但 5.9.15 起该文件已改名为 HiddifyCore.exe，会导致 shim 失败。本清单已修正。",
-        "HiddifyCore.exe 即原 HiddifyCli（内部命令名仍是 HiddifyCli）。"
+        "HiddifyCore.exe 即原 HiddifyCli（内部命令名仍是 HiddifyCli）。",
+        "6.4.0 起 exe 全部位于 app\\ 子目录，bin / shortcuts 已相应改为 app\\HiddifyCore.exe、app\\Hiddify.exe。"
     ],
     "architecture": {
         "64bit": {
@@ -16,13 +17,13 @@
     "extract_dir": "Hiddify",
     "bin": [
         [
-            "HiddifyCore.exe",
+            "app\\HiddifyCore.exe",
             "hiddify-cli"
         ]
     ],
     "shortcuts": [
         [
-            "Hiddify.exe",
+            "app\\Hiddify.exe",
             "Hiddify"
         ]
     ],
