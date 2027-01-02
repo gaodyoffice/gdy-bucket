@@ -1,5 +1,5 @@
 {
-    "version": "1.4.8",
+    "version": "1.4.9",
     "description": "Focus Window：把微信、QQ、飞书主窗口收进一个窗口，点侧栏头像切换账号；Rust + Win32 + Direct2D 单 EXE 零依赖。",
     "homepage": "https://oct1atjoe.github.io/FocusWindow/",
     "license": "Proprietary",
@@ -12,8 +12,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Oct1AtJoe/FocusWindow/releases/download/v1.4.8/FocusWindow.exe",
-            "hash": "1db28f46757a54edf5377ab3fbefdd3ff762953b3d475adf9369a114105a5a75"
+            "url": "https://github.com/Oct1AtJoe/FocusWindow/releases/download/v1.4.9/FocusWindow.exe",
+            "hash": "7693df47129219c475bf12b604b701abd92b0b6c35bf4cbfb2d8330eb3100478"
         }
     },
     "bin": "FocusWindow.exe",
