@@ -20,8 +20,9 @@
         }
     },
     "pre_install": [
-        "# NSIS 外壳解开后程序在 `$_2_ 目录里，提到根目录",
-        "Get-ChildItem -Path \"$dir\\`$_2_\" -Force -ErrorAction SilentlyContinue | Move-Item -Destination \"$dir\\\" -Force",
+        "# NSIS 解出的内层目录名随 7-Zip 版本变化（旧版为 $_2_，26.07 为 $_3_），按主 exe 定位不写死目录名",
+        "$inner = Get-ChildItem -Path $dir -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'nectarlink-desktop.exe') } | Select-Object -First 1",
+        "if ($inner) { Get-ChildItem -Path $inner.FullName -Force | Move-Item -Destination $dir -Force; Remove-Item $inner.FullName -Recurse -Force }",
         "Remove-Item \"$dir\\`$*\", \"$dir\\uninst*\" -Force -Recurse -ErrorAction SilentlyContinue"
     ],
     "bin": [
